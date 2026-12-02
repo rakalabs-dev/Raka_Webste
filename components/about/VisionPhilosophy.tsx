@@ -12,7 +12,7 @@ const VisionPhilosophy = () => {
               and AI to compete globally. Technology should be an enabler, not a barrier.
             </p>
             <p className="text-neutral-300 text-center">
-              By <span className="text-blue-500 font-bold">2030</span>{" "}, we aim to help <span className="text-blue-500 font-bold">10,000+ businesses</span>{" "} achieve operational excellence through 
+              By <span className="text-blue-500 font-bold">2030</span>{" "}, we aim to help <span className="text-blue-500 font-bold">1,000+ businesses</span>{" "} achieve operational excellence through 
               intelligent automation and data-driven decision making.
             </p>
             </div>

@@ -10,7 +10,7 @@ const Founders = () => {
             Meet Our <span className="font-heading font-semibold text-blue-500">Leadership</span>{" "} Team
           </h2>
           <p className="text-lg text-neutral-200">
-            The professionals driving innovation, technology, and growth at Raka Labs.
+            The professionals driving innovation, technology, and growth at Raka Volt.
           </p>
         </div>
 

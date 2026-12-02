@@ -74,7 +74,7 @@ export default function Hero() {
               variants={slideInLeft}
               className="mb-8 text-base leading-relaxed text-neutral-200 md:text-lg xl:text-xl"
             >
-              RAKA LABS builds intelligent systems that automate workflows,
+              RAKA VOLT builds intelligent systems that automate workflows,
               connect your tools, and help EV charging and renewable energy
               businesses scale faster with less manual work.
             </motion.p>
@@ -101,7 +101,7 @@ export default function Hero() {
             className="relative h-[320px] w-full rounded-xl bg-black/40 shadow-[0_10px_30px_rgba(59,130,246,0.5)] md:h-[380px] xl:h-[420px]"
           >
             <Image
-              src="/pictures/HomePage/home11.png"
+              src="/pictures/HomePage/Home12.png"
               alt="Business Automation"
               fill
               priority
@@ -122,7 +122,7 @@ export default function Hero() {
             >
               <div className="relative h-[130px] w-[300px] sm:h-[170px] sm:w-[380px] md:h-[250px] md:w-[560px] lg:h-[320px] lg:w-[720px] xl:h-[380px] xl:w-[860px] 2xl:h-[420px] 2xl:w-[950px]">
                 <Image
-                  src="/pictures/HomePage/Logo1.png"
+                  src="/pictures/HomePage/voltlogo.png"
                   alt="Raka Labs"
                   fill
                   priority

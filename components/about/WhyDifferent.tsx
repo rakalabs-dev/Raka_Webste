@@ -4,7 +4,7 @@ const WhyDifferent = () => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl mx-auto">
             <h2 className="font-heading text-3xl md:text-4xl text-neutral-100 mb-8 font-bold text-center">
-              Why <span className="text-blue-500">Raka Labs</span> is Different
+              Why <span className="text-blue-500">Raka Volt</span> is Different
             </h2>
             
             <div className="space-y-6">

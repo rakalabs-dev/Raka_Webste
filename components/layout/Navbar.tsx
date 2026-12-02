@@ -71,7 +71,7 @@ const Navbar = () => {
                             <div className="flex items-center gap-2">
   <Link href="/">
     <Image
-      src="/pictures/HomePage/Logo1.png"
+      src="/pictures/HomePage/voltlogo.png"
       alt="Raka Logo"
       width={160}
       height={50}

@@ -12,7 +12,7 @@ const Footer = () => {
         <div className="flex justify-center mb-12">
           <div className="relative w-[220px] h-[80px] md:w-[280px] md:h-[90px]">
             <Image
-              src="/pictures/HomePage/Logo1.png"
+              src="/pictures/HomePage/voltlogo.png"
               alt="Raka Logo"
               fill
               className="object-contain"
@@ -165,7 +165,7 @@ const Footer = () => {
         <div className="border-t border-neutral-800 pt-6 flex flex-col md:flex-row justify-between items-center text-sm">
 
           <p className="text-neutral-400">
-            © 2026 <span className="text-white font-semibold">Raka Labs</span>. All rights reserved.
+            © 2026 <span className="text-white font-semibold">Raka Volt</span>. All rights reserved.
           </p>
 
           <div className="flex gap-6 mt-3 md:mt-0">
