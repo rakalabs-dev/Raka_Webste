@@ -21,7 +21,7 @@ const bodyFont = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Raka Labs - Business Automation & Digital Solutions",
+  title: "RakaVolt - Business Automation & Digital Solutions",
   description:
     "Transform your business with intelligent automation, CRM optimization, and AI-driven solutions.",
 };
