@@ -8,14 +8,14 @@ export default function EVCaseStudy() {
 
                 {/* Hero */}
                 <h1 className="text-4xl md:text-5xl tracking-tight text-center font-heading text-white mb-6 leading-tight">
-                    How <span className="font-bold text-blue-500">Rakalabs</span> Transformed EV Charger Operations
+                    How <span className="font-bold text-blue-500">RakaVolt</span> Transformed EV Charger Operations
                     with a Centralized <span className="font-bold text-blue-500">CRM</span> & Automation Ecosystem
                 </h1>
 
                 <p className="text-lg text-neutral-200 mb-12 leading-relaxed">
                     A fast-growing EV charger sales and installation company operating across
                     B2B, B2C, and B2B2C models faced operational inefficiencies caused by fragmented
-                    systems and disconnected data sources. Rakalabs designed and implemented a
+                    systems and disconnected data sources. RakaVolt designed and implemented a
                     structured, Six Sigma–aligned CRM and automation ecosystem that centralized
                     operations and enabled scalable growth.
                 </p>
@@ -62,7 +62,7 @@ export default function EVCaseStudy() {
                 </h2>
 
                 <p className="text-neutral-200 mb-6">
-                    Rakalabs conducted a full system audit identifying three primary data sources:
+                    RakaVolt conducted a full system audit identifying three primary data sources:
                 </p>
 
                 <ul className="list-disc pl-6 text-neutral-200 space-y-3 mb-8">
@@ -79,7 +79,7 @@ export default function EVCaseStudy() {
 
                 {/* Improve Phase */}
                 <h2 className="text-3xl font-heading font-bold text-blue-500 mb-4">
-                    Improve Phase — Rakalabs Solution
+                    Improve Phase — RakaVolt Solution
                 </h2>
 
                 <div className="space-y-8 mb-12">
@@ -154,8 +154,8 @@ export default function EVCaseStudy() {
                         <thead className="bg-neutral-800">
                             <tr>
                                 <th className="p-4 text-left text-blue-500">Metric</th>
-                                <th className="p-4 text-left text-blue-500">Before Rakalabs</th>
-                                <th className="p-4 text-left text-blue-500">After Rakalabs</th>
+                                <th className="p-4 text-left text-blue-500">Before RakaVolt</th>
+                                <th className="p-4 text-left text-blue-500">After RakaVolt</th>
                             </tr>
                         </thead>
                         <tbody className="text-neutral-200">
@@ -191,7 +191,7 @@ export default function EVCaseStudy() {
                 <p className="text-neutral-200 leading-relaxed mb-12">
                     This transformation moved the client from reactive manual operations
                     to a scalable, process-driven system aligned with modern EV infrastructure growth.
-                    Rakalabs redesigned the operational data flow using automation-first principles,
+                    RakaVolt redesigned the operational data flow using automation-first principles,
                     enabling confident expansion and improved customer experience.
                 </p>
 

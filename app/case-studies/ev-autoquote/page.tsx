@@ -8,7 +8,7 @@ export default function EVAutoQuoteCaseStudy() {
 
         {/* Hero */}
         <h1 className="text-4xl md:text-5xl tracking-tight text-center font-heading text-white mb-6 leading-tight">
-          How <span className="font-bold text-blue-500">Rakalabs</span> Built an End-to-End{" "}
+          How <span className="font-bold text-blue-500">RakaVolt</span> Built an End-to-End{" "}
           <span className="font-bold text-blue-500">EV Auto Quote</span> Automation System for Sales Operations
         </h1>
 

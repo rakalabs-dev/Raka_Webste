@@ -123,7 +123,7 @@ export default function Hero() {
               <div className="relative h-[130px] w-[300px] sm:h-[170px] sm:w-[380px] md:h-[250px] md:w-[560px] lg:h-[320px] lg:w-[720px] xl:h-[380px] xl:w-[860px] 2xl:h-[420px] 2xl:w-[950px]">
                 <Image
                   src="/pictures/HomePage/voltlogo.png"
-                  alt="Raka Labs"
+                  alt="Raka Volt"
                   fill
                   priority
                   className="object-contain"
