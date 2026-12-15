@@ -6,11 +6,11 @@ import Image from "next/image";
 const row1Technologies = [
   { name: "Python", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" },
   { name: "Zapier", logo: "https://cdn.simpleicons.org/zapier" },
-  { name: "n8n", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" },
+  { name: "n8n", logo: "https://cdn.simpleicons.org/n8n" },
   { name: "HubSpot", logo: "https://cdn.simpleicons.org/hubspot" },
   { name: "Salesforce", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/salesforce/salesforce-original.svg" },
-  { name: "Make", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/googlecloud/googlecloud-original.svg" },
-  { name: "OpenAI", logo: "https://upload.wikimedia.org/wikipedia/commons/4/4d/OpenAI_Logo.svg" },
+  { name: "Make", logo: "https://cdn.simpleicons.org/make/ffffff" },
+  { name: "OpenAI", logo: "https://unpkg.com/@lobehub/icons-static-svg@latest/icons/openai.svg" },
 
   // ✅ NEW
   { name: "Stripe", logo: "https://cdn.jsdelivr.net/gh/simple-icons/simple-icons/icons/stripe.svg" },
@@ -38,47 +38,33 @@ const row2Technologies = [
   { name: "PostgreSQL", logo: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" },
 ];
 
+const headingFont =
+  "[font-family:var(--font-heading,ui-sans-serif,system-ui,sans-serif)]";
+
+// Logos that are black by default and need inverting to show on a dark background
+const invertOnDark = new Set(["Next.js", "Stripe", "HuggingFace", "LangChain", "OpenAI"]);
+
 const TechRow = ({ technologies, reverse = false }: { technologies: typeof row1Technologies; reverse?: boolean }) => {
   return (
-    <div className="relative overflow-hidden">
+    <div className="group relative overflow-hidden [mask-image:linear-gradient(90deg,transparent,black_10%,black_90%,transparent)]">
       <div
-        className={`
-          flex w-max gap-3 md:gap-8
-          ${reverse ? "animate-scroll-reverse" : "animate-scroll"}
-          group-hover:[animation-play-state:paused]
-        `}
+        className={`flex w-max gap-3 md:gap-4 ${reverse ? "animate-scroll-reverse" : "animate-scroll"} group-hover:[animation-play-state:paused] motion-reduce:[animation-play-state:paused]`}
       >
         {[...technologies, ...technologies].map((tech, index) => (
           <div
             key={index}
-            className="
-              flex items-center gap-2 md:gap-3
-              bg-gradient-to-r from-gray-700/80 via-gray-900/60 to-black/80
-              backdrop-blur-lg
-              shadow-xl shadow-purple-500/30
-              rounded-xl md:rounded-2xl
-              px-3 py-2 md:px-5 md:py-3
-              min-w-[120px] md:min-w-[180px]
-              border border-purple-700/20
-              hover:scale-105 hover:shadow-purple-500/50
-              transition-transform duration-300
-            "
+            aria-hidden={index >= technologies.length}
+            className="flex min-w-[130px] items-center gap-3 rounded-xl border border-white/10 bg-gray-950/80 px-4 py-3 transition duration-300 hover:border-blue-500/60 hover:shadow-[0_0_30px_-8px_rgba(59,130,246,0.6)] md:min-w-[170px] md:px-5"
           >
             <Image
               src={tech.logo}
-              alt={tech.name}
-              width={tech.name === "OpenAI" ? 80 : 28}
-              height={tech.name === "OpenAI" ? 32 : 28}
-              className={`object-contain ${
-                tech.name === "OpenAI"
-                  ? "w-14 md:w-20 h-auto"
-                  : "w-6 h-6 md:w-9 md:h-8"
-              }`}
+              alt=""
+              width={28}
+              height={28}
+              className={`h-6 w-6 object-contain md:h-7 md:w-7 ${invertOnDark.has(tech.name) ? "invert" : ""}`}
               unoptimized
             />
-            <p className="text-xs md:text-base font-semibold text-white whitespace-nowrap">
-              {tech.name}
-            </p>
+            <p className="whitespace-nowrap text-sm font-medium text-gray-200 md:text-base">{tech.name}</p>
           </div>
         ))}
       </div>
@@ -88,50 +74,43 @@ const TechRow = ({ technologies, reverse = false }: { technologies: typeof row1T
 
 const Technologies = () => {
   return (
-    <section className="py-20 relative">
-      <div className="mx-auto px-6">
-
-        {/* Heading */}
-        <div className="w-full flex justify-center px-4 lg:px-5">
-          <div className="text-center mb-16  rounded-lg py-6 px-4 lg:px-8 max-w-4xl w-full">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
-              Cutting-Edge <span className="text-blue-500">Technologies</span>
-            </h2>
-
-            <p className="text-gray-200 text-sm md:text-lg max-w-2xl mx-auto">
-              We leverage modern automation, AI, and cloud platforms to deliver scalable,
-              reliable, and intelligent business systems.
-            </p>
-          </div>
-        </div>
-
-        {/* Desktop */}
-        <div className="hidden md:block space-y-12">
-          <TechRow technologies={row1Technologies} />
-          <TechRow technologies={row2Technologies} reverse />
-        </div>
-
-        {/* Mobile */}
-        <div className="md:hidden space-y-6">
-          <TechRow technologies={row1Technologies} />
-          <TechRow technologies={row2Technologies} reverse />
-        </div>
-
-        {/* Bottom Statement */}
-        <div className="mt-20 sm:px-2 px-4 py-3 text-center  rounded-lg ">
-          <p className="text-gray-200 text-sm md:text-lg leading-relaxed max-w-4xl mx-auto">
-            Harness the power of latest programming languages, {" "}
-            <span className="font-semibold text-blue-500">AI frameworks</span>,{" "}
-            <span className="font-semibold text-blue-500">automation platforms</span>, and{" "}
-            <span className="font-semibold text-blue-500">cloud infrastructure</span> to build{" "}
-            <span className="font-bold text-blue-500">
-              intelligent, scalable systems
-            </span>{" "}
-            that accelerate business growth.
-          </p>
-        </div>
-
+    <section aria-labelledby="technologies-title" className="relative py-16 md:py-24">
+      <div className="mx-auto mb-12 max-w-2xl px-4 text-center sm:px-6">
+        <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
+          <span className="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true" />
+          Our stack
+        </p>
+        <h2
+          id="technologies-title"
+          className={`${headingFont} mb-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl`}
+        >
+          Cutting-Edge <span className="text-blue-500">Technologies</span>
+        </h2>
+        <p className="text-base leading-relaxed text-gray-400 sm:text-lg">
+          We leverage modern automation, AI, and cloud platforms to deliver scalable, reliable, and
+          intelligent business systems.
+        </p>
       </div>
+
+      <ul className="sr-only">
+        {[...row1Technologies, ...row2Technologies].map((t) => (
+          <li key={t.name}>{t.name}</li>
+        ))}
+      </ul>
+
+      <div className="space-y-4 md:space-y-6" aria-hidden="true">
+        <TechRow technologies={row1Technologies} />
+        <TechRow technologies={row2Technologies} reverse />
+      </div>
+
+      <p className="mx-auto mt-12 max-w-3xl px-4 text-center text-base leading-relaxed text-gray-400 sm:px-6 sm:text-lg">
+        Harness the power of the latest programming languages,{" "}
+        <span className="font-semibold text-white">AI frameworks</span>,{" "}
+        <span className="font-semibold text-white">automation platforms</span>, and{" "}
+        <span className="font-semibold text-white">cloud infrastructure</span> to build{" "}
+        <span className="font-semibold text-blue-400">intelligent, scalable systems</span> that
+        accelerate business growth.
+      </p>
     </section>
   );
 };

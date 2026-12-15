@@ -1,23 +1,21 @@
-import ContactHero from '@/components/contact/ContactHero';
-import ContactForm from '@/components/contact/ContactForm';
-import ContactInfo from '@/components/contact/ContactInfo';
-import MapSection from '@/components/contact/MapSection';
+import ContactHero from "@/components/contact/ContactHero";
+import ContactForm from "@/components/contact/ContactForm";
+import ContactInfo from "@/components/contact/ContactInfo";
+import ContactNextSteps from "@/components/contact/ContactNextSteps";
 
 export default function ContactPage() {
   return (
-    <>
+    <div className="relative bg-black text-gray-300 [font-family:var(--font-body,ui-sans-serif,system-ui,sans-serif)]">
       <ContactHero />
-      
-      <section className="py-16 md:py-20 bg-gradient-to-br from-black to-blue-950">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid md:grid-cols-2 gap-12">
-            <ContactForm />
-            <ContactInfo />
-          </div>
+
+      <section aria-label="Contact form and details" className="relative py-8 md:py-12">
+        <div className="mx-auto grid max-w-7xl items-start gap-5 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-6 lg:px-8 2xl:max-w-[1440px]">
+          <ContactForm />
+          <ContactInfo />
         </div>
       </section>
-      
-      <MapSection />
-    </>
+
+      <ContactNextSteps />
+    </div>
   );
 }

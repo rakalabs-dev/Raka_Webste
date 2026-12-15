@@ -2,68 +2,79 @@ import Link from "next/link";
 import Image from "next/image";
 import { projects } from "@/app/data/projects";
 
+const headingFont =
+  "[font-family:var(--font-heading,ui-sans-serif,system-ui,sans-serif)]";
+
 export default function PortfolioPreview() {
   return (
-    <section className="py-20 relative">
-      <div className="max-w-8xl mx-4 px-6 py-8 ">
-
-        {/* Heading */}
-        <div className="text-center mb-14">
-          <h2 className="text-3xl md:text-4xl font-bold text-blue-500">
-            Featured Projects
-          </h2>
-          <p className="text-neutral-200 mt-4">
-            Real-world AI automation and intelligent systems built for modern businesses.
-          </p>
-        </div>
-
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
-          {projects.slice(0, 3).map((project) => (
-            <Link
-              key={project.slug}
-              href={`/portfolio/${project.slug}`}
-              className="group bg-gray-800/70 border border-blue-500 rounded-2xl shadow-lg shadow-blue-500/40 hover:shadow-blue-500/60 transition-all duration-300 overflow-hidden"
+    <section aria-labelledby="portfolio-title" className="relative py-16 md:py-24">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+          <div className="max-w-2xl">
+            <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
+              <span className="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true" />
+              Portfolio
+            </p>
+            <h2
+              id="portfolio-title"
+              className={`${headingFont} mb-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl 2xl:text-5xl`}
             >
-              <div className="relative h-56 w-full overflow-hidden">
-                <Image
-                  src={project.image}
-                  alt={project.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
-
-              <div className="p-6">
-                <h3 className="text-lg font-semibold text-blue-500 mb-3">
-                  {project.title}
-                </h3>
-                <p className="text-neutral-300 text-sm leading-relaxed">
-                  {project.shortDescription.split(/(\d+%)/g).map((part, idx) => (
-                    /\d+%/.test(part) ? (
-                      <span key={idx} className="text-blue-500 font-semibold">
-                        {part}
-                      </span>
-                    ) : (
-                      part
-                    )
-                  ))}
-                </p>
-              </div>
-            </Link>
-          ))}
-        </div>
-
-        {/* View All Button */}
-        <div className="text-center mt-12">
+              Featured <span className="text-blue-500">Projects</span>
+            </h2>
+            <p className="text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
+              Real-world AI automation and intelligent systems built for modern businesses.
+            </p>
+          </div>
           <Link
             href="/portfolio"
-            className="inline-block bg-blue-600 text-white px-6 py-3 rounded-full font-medium hover:bg-blue-500 transition"
+            className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/15 px-5 py-3 text-sm font-semibold text-white transition hover:border-blue-500/60 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           >
-            View All Projects →
+            View All Projects <span aria-hidden="true">→</span>
           </Link>
         </div>
 
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
+          {projects.slice(0, 3).map((project, i) => (
+            <li key={project.slug} className={i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}>
+              <Link
+                href={`/portfolio/${project.slug}`}
+                className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gray-950/70 transition duration-300 ease-out hover:border-blue-500/70 hover:shadow-[0_12px_40px_-8px_rgba(59,130,246,0.45)] focus-visible:border-blue-500/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 motion-safe:hover:-translate-y-1"
+              >
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-gray-900">
+                  <Image
+                    src={project.image}
+                    alt={project.title}
+                    fill
+                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw"
+                    className="object-cover object-top transition duration-500 motion-safe:group-hover:scale-105"
+                  />
+                </div>
+                <div className="flex flex-1 flex-col p-6">
+                  <h3 className={`${headingFont} mb-2 text-lg font-semibold leading-snug text-white`}>
+                    {project.title}
+                  </h3>
+                  <p className="mb-5 text-sm leading-relaxed text-gray-400">
+                    {project.shortDescription.split(/(\d+%)/g).map((part: string, idx: number) =>
+                      /\d+%/.test(part) ? (
+                        <span key={idx} className="font-semibold text-white">
+                          {part}
+                        </span>
+                      ) : (
+                        part
+                      ),
+                    )}
+                  </p>
+                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-blue-400 transition-colors group-hover:text-blue-300">
+                    View project
+                    <span aria-hidden="true" className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5">
+                      →
+                    </span>
+                  </span>
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );

@@ -21,7 +21,7 @@ export default function Home() {
       </div>
 
       {/* ===== Foreground Content ===== */}
-      <div className="relative z-10">
+      <div className="relative z-10 text-gray-300 [font-family:var(--font-body,ui-sans-serif,system-ui,sans-serif)]">
         <Hero />
         <ServicesOverview />
         <Technologies />

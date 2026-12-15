@@ -1,18 +1,19 @@
-import Mission from '@/components/about/Mission';
-import VisionPhilosophy from '@/components/about/VisionPhilosophy';
-import Founders from '@/components/about/Founders';
-import Values from '@/components/about/Values';
-import WhyDifferent from '@/components/about/WhyDifferent';
-import AboutHero from '@/components/about/AboutHero';
+import AboutHero from "@/components/about/AboutHero";
+import AboutStory from "@/components/about/AboutStory";
+import Mission from "@/components/about/Mission";
+import Values from "@/components/about/Values";
+import ServicesCTA from "@/components/services/ServicesCTA";
+// import Founders from "@/components/about/Founders";
+
 export default function AboutPage() {
   return (
-    <>
-      <AboutHero/>
-      {/* <Founders /> */}
+    <div className="relative bg-black text-gray-300 [font-family:var(--font-body,ui-sans-serif,system-ui,sans-serif)]">
+      <AboutHero />
+      <AboutStory />
       <Mission />
-      <VisionPhilosophy />
+      {/* <Founders /> */}
       <Values />
-      <WhyDifferent />
-    </>
+      <ServicesCTA />
+    </div>
   );
 }

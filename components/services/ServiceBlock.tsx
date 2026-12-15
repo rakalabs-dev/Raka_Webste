@@ -1,54 +1,90 @@
-import Image from "next/image";
-import Link from "next/link";
-import { ReactNode } from "react";
+"use client";
+
+import type { ReactNode } from "react";
+import { motion } from "framer-motion";
+
+export type Capability = { title: string; text: string };
 
 type Props = {
+  id: string;
+  index: number;
+  total: number;
   title: string;
-  description: ReactNode;
-  image: string;
+  summary: string;
+  capabilities: Capability[];
+  stack: string[];
+  visual: ReactNode;
   reverse?: boolean;
 };
 
-const ServiceBlock = ({ title, description, image, reverse }: Props) => {
+const headingFont =
+  "[font-family:var(--font-heading,ui-sans-serif,system-ui,sans-serif)]";
+
+const ServiceBlock = ({ id, index, total, title, summary, capabilities, stack, visual, reverse }: Props) => {
   return (
-    <section className="py-16 md:py-20 bg-gradient-to-b from-black to-blue-950">
-      <div className="max-w-8xl mx-auto px-6 sm:px-16 lg:px-20">
-
-        <div
-          className={`grid md:grid-cols-2 gap-12 items-center ${
-            reverse ? "md:[&>*:first-child]:order-2" : ""
-          }`}
-        >
-
+    <section id={id} aria-labelledby={`${id}-title`} className="relative py-16 md:py-24">
+      <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* TEXT */}
-          <div>
-            <h2 className="font-heading text-3xl md:text-4xl leading-tight tracking-tight text-blue-500 font-bold mb-6">
+          <motion.div
+            className={`min-w-0 ${reverse ? "lg:order-2" : ""}`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.25 }}
+            transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            <p className="mb-4 font-mono text-sm text-blue-400">
+              {String(index + 1).padStart(2, "0")} <span className="text-gray-600">/</span>{" "}
+              <span className="text-gray-400">{String(total).padStart(2, "0")}</span>
+            </p>
+            <h2
+              id={`${id}-title`}
+              className={`${headingFont} mb-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl 2xl:text-5xl`}
+            >
               {title}
             </h2>
+            <p className="mb-8 text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">{summary}</p>
 
-            <p className="text-neutral-400 mb-8">
-              {description}
-            </p>
+            <ul className="mb-8 grid gap-4 sm:grid-cols-2">
+              {capabilities.map((c) => (
+                <li key={c.title} className="flex gap-3">
+                  <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-blue-500/30 bg-blue-500/10 text-blue-400">
+                    <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
+                      <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                  </span>
+                  <div>
+                    <p className="text-sm font-semibold text-white">{c.title}</p>
+                    <p className="text-sm leading-relaxed text-gray-400">{c.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
 
-            <Link href="/contact">
-              <button className="bg-blue-600 text-white px-6 py-3 rounded-lg hover:bg-blue-700 cursor-pointer transition">
-                Let's Start →
-              </button>
-            </Link>
-          </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-gray-500">Stack</span>
+              {stack.map((s) => (
+                <span
+                  key={s}
+                  className="rounded-full border border-white/10 bg-white/5 px-2.5 py-1 text-xs font-medium text-gray-300"
+                >
+                  {s}
+                </span>
+              ))}
+            </div>
+          </motion.div>
 
-          {/* IMAGE */}
-          <div className="relative h-[380px] w-full rounded-2xl shadow-[8px_10px_25px_rgba(255,0,0,0.4)] ">
-            <Image
-              src={image}
-              alt={title}
-              fill
-              className="object-cover rounded-2xl"
-            />
-          </div>
-
+          {/* VISUAL */}
+          <motion.div
+            className={`min-w-0 ${reverse ? "lg:order-1" : ""}`}
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.25, 0.1, 0.25, 1] }}
+          >
+            {visual}
+          </motion.div>
         </div>
-
       </div>
     </section>
   );

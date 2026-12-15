@@ -2,47 +2,32 @@
 
 import { FaWhatsapp, FaLinkedin, FaInstagram } from "react-icons/fa";
 
+const links = [
+  { label: "WhatsApp", href: "https://wa.me/923104737764", Icon: FaWhatsapp },
+  { label: "LinkedIn", href: "https://linkedin.com/in/example-profile", Icon: FaLinkedin },
+  { label: "Instagram", href: "https://instagram.com/example", Icon: FaInstagram },
+];
+
 const ContactDetail = () => {
   return (
-    <section className="mt-16 text-center">
-      <h2 className="text-2xl leading-tight tracking-tight font-heading md:text-3xl font-bold text-blue-600 mb-10">
-        Contact Us On
-      </h2>
-
-      <div className="flex justify-center items-center gap-10">
-
-        {/* WhatsApp */}
-        <a
-          href="https://wa.me/923104737764"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-16 h-16 flex items-center justify-center rounded-full bg-green-100 hover:bg-green-200 transition shadow-md hover:scale-110"
-        >
-          <FaWhatsapp className="text-green-600 text-3xl" />
-        </a>
-
-        {/* LinkedIn */}
-        <a
-          href="https://linkedin.com/in/example-profile"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-16 h-16 flex items-center justify-center rounded-full bg-blue-100 hover:bg-blue-200 transition shadow-md hover:scale-110"
-        >
-          <FaLinkedin className="text-blue-600 text-3xl" />
-        </a>
-
-        {/* Instagram */}
-        <a
-          href="https://instagram.com/example"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="w-16 h-16 flex items-center justify-center rounded-full bg-pink-100 hover:bg-pink-200 transition shadow-md hover:scale-110"
-        >
-          <FaInstagram className="text-pink-600 text-3xl" />
-        </a>
-
-      </div>
-    </section>
+    <div className="mt-8 border-t border-white/10 pt-6">
+      <p className="mb-4 text-sm font-semibold text-white">Contact Us On</p>
+      <ul className="flex flex-wrap gap-3">
+        {links.map(({ label, href, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-medium text-gray-200 transition hover:border-blue-500/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
+            >
+              <Icon className="h-4 w-4 text-blue-400" aria-hidden="true" />
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 };
 
