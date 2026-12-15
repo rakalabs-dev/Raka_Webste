@@ -144,8 +144,8 @@ const Footer = () => {
 
           <Column title="Contact">
             <li>
-              <a href="mailto:rakavolts@gmail.com" className={`${linkStyle} inline-flex items-center gap-2 break-all`}>
-                rakavolts@gmail.com
+              <a href="mailto:info@rakavolt.com" className={`${linkStyle} inline-flex items-center gap-2 break-all`}>
+                info@rakavolt.com
               </a>
             </li>
             <li>

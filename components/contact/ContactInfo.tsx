@@ -57,10 +57,10 @@ const ContactInfo = () => {
             <div className="min-w-0">
               <p className="text-sm font-semibold text-white">Email</p>
               <a
-                href="mailto:rakavolts@gmail.com"
+                href="mailto:info@rakavolt.com"
                 className="break-all text-sm text-gray-400 transition hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:text-base"
               >
-                rakavolts@gmail.com
+                info@rakavolt.com
               </a>
             </div>
           </li>
