@@ -1,6 +1,17 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { flags } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "EV Auto Quote Case Study | RakaVolt",
+  "How RakaVolt connected quoting, payments, invoicing and installer scheduling into one automated EV charging workflow.",
+  "/case-studies/ev-autoquote",
+);
 
 export default function EVAutoQuoteCaseStudy() {
+  if (!flags.showProof) notFound();
+
   return (
     <section className="py-20 bg-black">
 
@@ -144,8 +155,8 @@ export default function EVAutoQuoteCaseStudy() {
         </h2>
 
         <ul className="space-y-2 text-neutral-200 mb-12">
-          <li>✔ Up to 80% reduction in manual coordination tasks</li>
-          <li>✔ Quote generation reduced from hours to minutes</li>
+          <li>✔ Significantly reduced manual coordination</li>
+          <li>✔ Significantly faster quote generation</li>
           <li>✔ Near real-time payment processing accuracy</li>
           <li>✔ Improved customer experience and communication</li>
           <li>✔ Scalable system without proportional staffing growth</li>

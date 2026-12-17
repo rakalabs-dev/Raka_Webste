@@ -2,16 +2,11 @@
 
 import Link from "next/link";
 import { motion } from "framer-motion";
+import BookButton from "@/components/ui/BookButton";
+import { services } from "@/lib/services";
 
 const headingFont =
   "[font-family:var(--font-heading,ui-sans-serif,system-ui,sans-serif)]";
-
-const jumpLinks = [
-  { label: "Business Automation", href: "#business-automation" },
-  { label: "CRM Optimization", href: "#crm-optimization" },
-  { label: "Full Stack Web", href: "#full-stack-web-solutions" },
-  { label: "AI Chatbots", href: "#ai-chatbots-for-business" },
-];
 
 const pipeline = [
   { title: "Enquiry arrives", meta: "Website, chatbot or email" },
@@ -33,8 +28,8 @@ const ServicesHero = () => {
       <div className="relative mx-auto grid max-w-7xl 2xl:max-w-[1440px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8">
         {/* TEXT */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
         >
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
@@ -44,40 +39,25 @@ const ServicesHero = () => {
           <h1
             className={`${headingFont} mb-6 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl 2xl:text-[4.25rem]`}
           >
-            AI and automation that <span className="text-blue-500">runs your operations</span>
+            Turn repetitive tasks into <span className="text-blue-500">meaningful automation</span>
           </h1>
           <p className="mb-8 max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
-            We connect your website, CRM, quoting and accounts into one system, then add AI where it
-            saves real time: reading enquiries, qualifying leads and answering customers. Built for EV
-            charging and renewable energy businesses.
+            Every service has one goal: end-to-end workflows that significantly reduce manual workload.
+            Built only for EV charging, solar and battery storage businesses, and always starting with
+            an analysis of your business potential.
           </p>
 
-          <div className="mb-10 flex flex-col gap-3 sm:flex-row">
-            <a
-              href="https://calendly.com/rakalabs12/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 sm:text-base"
-            >
-              Book a free workflow review <span aria-hidden="true">→</span>
-            </a>
-            <a
-              href="#process"
-              className="inline-flex items-center justify-center rounded-xl border border-white/15 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-blue-500/60 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 sm:text-base"
-            >
-              How we work
-            </a>
-          </div>
+          <BookButton className="mb-10 inline-flex" />
 
           <nav aria-label="Jump to a service">
             <ul className="flex flex-wrap gap-2">
-              {jumpLinks.map((l) => (
-                <li key={l.href}>
+              {services.map((service) => (
+                <li key={service.id}>
                   <Link
-                    href={l.href}
+                    href={`#${service.id}`}
                     className="inline-block rounded-full border border-white/10 bg-white/5 px-3 py-1.5 text-xs font-medium text-gray-300 transition hover:border-blue-500/60 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400"
                   >
-                    {l.label}
+                    {service.title}
                   </Link>
                 </li>
               ))}
@@ -87,8 +67,8 @@ const ServicesHero = () => {
 
         {/* LIVE PIPELINE VISUAL */}
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
           className="relative"
         >

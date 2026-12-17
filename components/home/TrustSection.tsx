@@ -83,7 +83,7 @@ const TrustSection = () => {
               Trusted by Growing <span className="text-blue-500">Businesses</span>
             </h2>
             <p className="text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
-              Join companies that transformed operations with Raka.
+              Join companies that transformed operations with RakaVolt.
             </p>
           </div>
 

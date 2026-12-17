@@ -11,7 +11,7 @@ const caseStudies = [
     category: "EV Infrastructure",
     title: "Centralized CRM & Automation for EV Charger Operations",
     description:
-      "Raka consolidated fragmented systems into a unified HubSpot CRM architecture, reducing manual workload by 70% and enabling full operational visibility.",
+      "RakaVolt consolidated fragmented systems into a unified HubSpot CRM architecture, significantly reducing manual workload and enabling full operational visibility.",
     href: "/case-studies/ev-crm-automation",
     tags: ["HubSpot", "CRM", "Automation"],
   },
@@ -19,23 +19,11 @@ const caseStudies = [
     category: "EV Infrastructure",
     title: "End-to-End EV Auto Quote & CRM Automation System",
     description:
-      "Raka built a fully automated EV Auto Quote system by integrating CRM, payments, invoicing, and installer scheduling into a unified workflow, reducing manual workload by 70% and enabling real-time operational visibility.",
+      "RakaVolt built a fully automated EV Auto Quote system by integrating CRM, payments, invoicing, and installer scheduling into a unified workflow, significantly reducing manual workload and enabling real-time operational visibility.",
     href: "/case-studies/ev-autoquote",
     tags: ["Quoting", "Payments", "Scheduling"],
   },
 ];
-
-// Highlight percentages in the copy
-const highlight = (text: string) =>
-  text.split(/(\d+%)/g).map((part, idx) =>
-    /\d+%/.test(part) ? (
-      <span key={idx} className="font-semibold text-white">
-        {part}
-      </span>
-    ) : (
-      part
-    ),
-  );
 
 const CaseStudyPreview = () => {
   return (
@@ -83,7 +71,7 @@ const CaseStudyPreview = () => {
                   {cs.title}
                 </h3>
                 <p className="relative mb-6 text-sm leading-relaxed text-gray-400 sm:text-base">
-                  {highlight(cs.description)}
+                  {cs.description}
                 </p>
                 <div className="relative mb-6 flex flex-wrap gap-2">
                   {cs.tags.map((t) => (

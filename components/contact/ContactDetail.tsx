@@ -1,17 +1,22 @@
-'use client';
+import { FaFacebook, FaInstagram, FaLinkedin, FaWhatsapp } from "react-icons/fa";
+import { site, socialLinks } from "@/lib/site";
 
-import { FaWhatsapp, FaLinkedin, FaInstagram } from "react-icons/fa";
+const icons: Record<string, typeof FaWhatsapp> = {
+  WhatsApp: FaWhatsapp,
+  LinkedIn: FaLinkedin,
+  Instagram: FaInstagram,
+  Facebook: FaFacebook,
+};
 
-const links = [
-  { label: "WhatsApp", href: "https://wa.me/923104737764", Icon: FaWhatsapp },
-  { label: "LinkedIn", href: "https://linkedin.com/in/example-profile", Icon: FaLinkedin },
-  { label: "Instagram", href: "https://instagram.com/example", Icon: FaInstagram },
-];
+const links = [{ label: "WhatsApp", href: site.whatsappUrl }, ...socialLinks].map((link) => ({
+  ...link,
+  Icon: icons[link.label],
+}));
 
 const ContactDetail = () => {
   return (
     <div className="mt-8 border-t border-white/10 pt-6">
-      <p className="mb-4 text-sm font-semibold text-white">Contact Us On</p>
+      <p className="mb-4 text-sm font-semibold text-white">Or message us</p>
       <ul className="flex flex-wrap gap-3">
         {links.map(({ label, href, Icon }) => (
           <li key={label}>

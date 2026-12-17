@@ -7,7 +7,7 @@ const headingFont =
 
 const halves = [
   {
-    word: "RAKA",
+    word: "Raka",
     source: "From Rakaposhi",
     text: "Rakaposhi is a peak in the Karakoram that rises sharply on its own, distinct from everything around it. It stands for strength, independence and staying steady whatever the weather.",
     icon: (
@@ -18,9 +18,9 @@ const halves = [
     ),
   },
   {
-    word: "VOLT",
+    word: "Volt",
     source: "From energy",
-    text: "Volt is the industry we serve. We work with EV charging and renewable energy businesses, the companies moving the world to cleaner power, and build the systems that keep them running.",
+    text: "Volt is the industry we serve: EV charging, solar and battery storage. These are the companies moving the world to cleaner power, and the only ones we work with.",
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M13 3 4 14h7l-1 7 9-11h-7l1-7z" />
@@ -46,8 +46,7 @@ const AboutStory = () => {
               The meaning behind the <span className="text-blue-500">name</span>
             </h2>
             <p className="text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
-              Two words, one idea: steady, independent engineering for the businesses powering
-              the energy transition.
+              Two words that say who we are and who we work for.
             </p>
           </div>
 
@@ -55,8 +54,8 @@ const AboutStory = () => {
             {halves.map((h, i) => (
               <motion.div
                 key={h.word}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
+                initial={{ y: 20 }}
+                whileInView={{ y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ delay: i * 0.15, duration: 0.5 }}
                 className={`rounded-2xl border border-white/10 bg-gray-950/70 p-6 sm:p-8 ${i === 1 ? "md:col-start-3" : ""}`}
@@ -66,7 +65,7 @@ const AboutStory = () => {
                     {h.icon}
                   </span>
                   <div>
-                    <p className={`${headingFont} text-2xl font-bold tracking-[0.12em] text-white`}>{h.word}</p>
+                    <p className={`${headingFont} text-2xl font-bold tracking-tight text-white`}>{h.word}</p>
                     <p className="text-xs font-medium uppercase tracking-wider text-gray-500">{h.source}</p>
                   </div>
                 </div>
@@ -83,19 +82,6 @@ const AboutStory = () => {
               </span>
             </div>
           </div>
-
-          <motion.blockquote
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5 }}
-            className="mx-auto mt-12 max-w-3xl border-l-2 border-blue-500 pl-5 text-left sm:pl-6"
-          >
-            <p className={`${headingFont} text-lg font-medium leading-relaxed text-white sm:text-xl`}>
-              &ldquo;We don&apos;t follow trends. We set our own direction, and help our clients rise
-              above the competition with systems that are reliable, future-ready and built to last.&rdquo;
-            </p>
-          </motion.blockquote>
         </div>
       </div>
     </section>

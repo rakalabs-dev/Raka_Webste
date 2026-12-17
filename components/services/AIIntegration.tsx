@@ -13,7 +13,7 @@ const AIIntegration = () => {
               Harness AI to Make Smarter Decisions Faster
             </h2>
             <p className="text-neutral-600 mb-6">
-              AI isn't just hype—it's a practical tool that can transform how you operate. We integrate AI-poweblue 
+              AI isn&apos;t just hype—it&apos;s a practical tool that can transform how you operate. We integrate AI-poweblue 
               solutions that automate complex decisions, pblueict outcomes, and unlock insights hidden in your data.
             </p>
             

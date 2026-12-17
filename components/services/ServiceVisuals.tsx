@@ -55,13 +55,9 @@ export const AutomationFlow = () => {
           aria-hidden="true"
         />
         {steps.map((s, i) => (
-          <motion.li
+          <li
             key={s.title}
             className="relative flex items-start gap-4"
-            initial={{ opacity: 0, x: -12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.6 }}
-            transition={{ delay: i * 0.12, duration: 0.45 }}
           >
             <span className="relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-blue-500/40 bg-gray-950 font-mono text-xs text-blue-300">
               {String(i + 1).padStart(2, "0")}
@@ -70,7 +66,7 @@ export const AutomationFlow = () => {
               <p className="text-sm font-medium text-white">{s.title}</p>
               <p className="text-xs text-gray-400">{s.meta}</p>
             </div>
-          </motion.li>
+          </li>
         ))}
       </ol>
     </Frame>
@@ -102,8 +98,8 @@ export const PipelineBoard = () => {
                 <motion.div
                   key={item}
                   className="rounded-lg border border-white/10 bg-gray-900 p-2"
-                  initial={{ opacity: 0, y: 8 }}
-                  whileInView={{ opacity: 1, y: 0 }}
+                  initial={{ y: 8 }}
+                  whileInView={{ y: 0 }}
                   viewport={{ once: true, amount: 0.6 }}
                   transition={{ delay: ci * 0.1 + ii * 0.08, duration: 0.4 }}
                 >
@@ -175,8 +171,8 @@ export const ChatDemo = () => {
         {messages.map((m, i) => (
           <motion.div
             key={i}
-            initial={{ opacity: 0, y: 8 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 8 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true, amount: 0.6 }}
             transition={{ delay: i * 0.25, duration: 0.4 }}
             className={

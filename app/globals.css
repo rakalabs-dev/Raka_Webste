@@ -2,12 +2,12 @@
 
 /* Root Theme Variables */
 :root {
-  --background: #ad6ac7;
-  --foreground: #171717;
+  --background: #000000;
+  --foreground: #d1d5dc;
 
-  /* Next.js font variables will override these */
-  --font-heading: var(--font-heading);
-  --font-body: var(--font-body);
+  /* --font-sora and --font-work-sans come from next/font in app/layout.tsx */
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
 /* Tailwind Theme Mapping */
@@ -15,14 +15,14 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-heading: var(--font-heading);
-  --font-body: var(--font-body);
+  --font-heading: var(--font-sora), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-work-sans), ui-sans-serif, system-ui, sans-serif;
 }
 
-/* Force Absolute White Background */
+/* Dark theme */
 html,
 body {
-  background-color: #1f1e1e;
+  background-color: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
   scroll-behavior: smooth;
@@ -31,6 +31,7 @@ body {
 /* Automatically Apply Heading Font */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
+  text-wrap: balance;
 }
 
 /* Hide Scrollbar */
@@ -60,8 +61,12 @@ h1, h2, h3, h4, h5, h6 {
 .animate-scroll-reverse {
   animation: scroll 60s linear infinite reverse;
 }
-html {
-  scroll-behavior: smooth;
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    scroll-behavior: auto;
+  }
 }
 
 [id] {

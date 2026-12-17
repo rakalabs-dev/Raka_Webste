@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
+import BookButton from "@/components/ui/BookButton";
 
 const headingFont =
   "[font-family:var(--font-heading,ui-sans-serif,system-ui,sans-serif)]";
@@ -16,46 +17,29 @@ const AboutHero = () => {
 
       <div className="relative mx-auto grid max-w-7xl 2xl:max-w-[1440px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:px-8">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
         >
           <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
             <span className="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true" />
-            About RAKA VOLT
+            About RakaVolt
           </p>
           <h1
             className={`${headingFont} mb-6 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl 2xl:text-[4.25rem]`}
           >
-            Inspired by <span className="text-blue-500">strength</span>, built for{" "}
-            <span className="text-blue-500">impact</span>
+            We give you <span className="text-blue-500">solutions</span>, not generic developers
           </h1>
           <p className="mb-8 max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
-            We build the automation, CRM and AI systems that EV charging and renewable energy
-            businesses run on. Our name comes from a mountain that stands apart, and that idea
-            shapes everything we make: set your own direction, and build things that last.
+            RakaVolt is a solo automation and AI studio for renewable energy businesses. We look at how
+            your business runs and what it could become, then build the workflows that get it there.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row">
-            <a
-              href="#our-story"
-              className="inline-flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/20 transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 sm:text-base"
-            >
-              Read our story <span aria-hidden="true">↓</span>
-            </a>
-            <a
-              href="https://calendly.com/rakalabs12/30min"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center rounded-xl border border-white/15 px-6 py-3.5 text-sm font-semibold text-white transition hover:border-blue-500/60 hover:bg-white/5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 sm:text-base"
-            >
-              Book a free workflow review
-            </a>
-          </div>
+          <BookButton />
         </motion.div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ y: 24 }}
+          animate={{ y: 0 }}
           transition={{ duration: 0.6, delay: 0.15, ease: [0.25, 0.1, 0.25, 1] }}
           className="relative"
         >
@@ -76,7 +60,7 @@ const AboutHero = () => {
             <div className="relative mx-auto aspect-[1421/1107] w-full max-w-md">
               <Image
                 src="/pictures/HomePage/voltlogo.png"
-                alt="RAKA VOLT logo"
+                alt="RakaVolt logo"
                 fill
                 priority
                 sizes="(min-width: 1024px) 440px, 90vw"

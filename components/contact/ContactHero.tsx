@@ -16,11 +16,11 @@ const ContactHero = () => {
         <h1
           className={`${headingFont} mb-6 text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-6xl`}
         >
-          Let&apos;s Build <span className="text-blue-500">Something Great</span> Together
+          Tell us what&apos;s <span className="text-blue-500">slowing you down</span>
         </h1>
         <p className="mx-auto max-w-2xl text-base leading-relaxed text-gray-400 sm:text-lg">
-          Ready to transform your business operations? Get in touch and let&apos;s discuss how we can
-          help you achieve your goals.
+          If you run an EV charging, solar or battery storage business, tell us which tasks eat your
+          day. We&apos;ll look at your business first, then tell you what is worth automating.
         </p>
       </div>
     </section>

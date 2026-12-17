@@ -1,36 +1,37 @@
-import Hero from '@/components/home/Hero';
-import ServicesOverview from '@/components/home/ServicesOverview';
-import Benefits from '@/components/home/Benefits';
-import CaseStudyPreview from '@/components/home/CaseStudyPreview';
-import PortfolioPreview from '@/components/home/PortfolioPreview';
-import TrustSection from '@/components/home/TrustSection';
-import CTASection from '@/components/home/CTASection';
-import Technologies from '@/components/home/Technologies';
-import SphereModel from '@/components/home/SphereModel';
+import Hero from "@/components/home/Hero";
+import ServicesOverview from "@/components/home/ServicesOverview";
+import WhyRenewable from "@/components/home/WhyRenewable";
+import Technologies from "@/components/home/Technologies";
+import CaseStudyPreview from "@/components/home/CaseStudyPreview";
+import PortfolioPreview from "@/components/home/PortfolioPreview";
+import TrustSection from "@/components/home/TrustSection";
+import HowItWorks from "@/components/ui/HowItWorks";
+import ClosingCTA from "@/components/ui/ClosingCTA";
+import { flags } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "RakaVolt | Automation and AI for EV Charging and Solar Businesses",
+  "We analyze your EV charging, solar or battery storage business first, then build end-to-end automated workflows that significantly reduce manual workload.",
+  "/",
+);
 
 export default function Home() {
   return (
-    <div className="relative">
-      {/* ===== Full-page Sphere Background with image ===== */}
-      <div 
-        className="fixed inset-0 z-0 pointer-events-none bg-black"
-        
-      >
-        {/* bg-gradient-to-br from-blue-900 via-blue-950 to-black" */}
-
-      </div>
-
-      {/* ===== Foreground Content ===== */}
-      <div className="relative z-10 text-gray-300 [font-family:var(--font-body,ui-sans-serif,system-ui,sans-serif)]">
-        <Hero />
-        <ServicesOverview />
-        <Technologies />
-        <Benefits />
-        <CaseStudyPreview />
-        <PortfolioPreview />
-        <TrustSection />
-        <CTASection />
-      </div>
-    </div>
+    <>
+      <Hero />
+      <ServicesOverview />
+      <HowItWorks />
+      <WhyRenewable />
+      <Technologies />
+      {flags.showProof && (
+        <>
+          <CaseStudyPreview />
+          <PortfolioPreview />
+          <TrustSection />
+        </>
+      )}
+      <ClosingCTA />
+    </>
   );
 }

@@ -1,10 +1,21 @@
 import Image from "next/image";
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { projects } from "@/app/data/projects";
+import { flags } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "Automation Projects for Renewable Energy | RakaVolt",
+  "Automation, CRM and AI projects built by RakaVolt, from instant EV charger quotes to connected HubSpot pipelines.",
+  "/portfolio",
+);
 
 export default function PortfolioPage() {
+  if (!flags.showProof) notFound();
+
   return (
-    <main className="min-h-screen bg-black py-16 px-6">
+    <div className="min-h-screen bg-black py-16 px-6">
       <div className="mx-auto max-w-8xl">
         <header className="mb-14 text-center">
           <h1 className="mb-4 text-4xl font-bold text-blue-600">
@@ -56,10 +67,10 @@ export default function PortfolioPage() {
             href="/contact"
             className="rounded-full bg-blue-600 px-8 py-4 text-lg font-semibold text-white transition-all duration-300 hover:bg-blue-700 hover:shadow-lg hover:shadow-blue-500/40"
           >
-            Let's Start →
+            Let&apos;s Start →
           </Link>
         </div>
       </div>
-    </main>
+    </div>
   );
 }

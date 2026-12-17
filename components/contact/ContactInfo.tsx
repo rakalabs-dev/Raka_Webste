@@ -1,3 +1,5 @@
+import BookButton from "@/components/ui/BookButton";
+import { site } from "@/lib/site";
 import ContactDetail from "./ContactDetail";
 
 const headingFont =
@@ -26,26 +28,19 @@ const ContactInfo = () => {
         <div className="relative">
           <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">Fastest way to start</p>
           <h2 className={`${headingFont} mb-3 text-xl font-bold leading-snug text-white sm:text-2xl`}>
-            Book a Free Consultation
+            Talk it through on a call
           </h2>
           <p className="mb-6 text-sm leading-relaxed text-gray-400 sm:text-base">
-            Schedule a 30-minute call with our team to discuss your business challenges and explore
-            solutions.
+            A free 30-minute review of how leads, quotes and jobs move through your business, and where
+            automation would help most.
           </p>
-          <a
-            href="https://calendly.com/rakalabs12/30min"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 sm:text-base"
-          >
-            Schedule Now <span aria-hidden="true">→</span>
-          </a>
+          <BookButton className="flex w-full" />
         </div>
       </div>
 
       {/* Details */}
       <div className="rounded-3xl border border-white/10 bg-gray-950/70 p-6 sm:p-8">
-        <h2 className={`${headingFont} mb-6 text-xl font-bold text-white sm:text-2xl`}>Get In Touch</h2>
+        <h2 className={`${headingFont} mb-6 text-xl font-bold text-white sm:text-2xl`}>Get in touch</h2>
         <ul className="space-y-5">
           <li className="flex items-start gap-4">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
@@ -57,10 +52,10 @@ const ContactInfo = () => {
             <div className="min-w-0">
               <p className="text-sm font-semibold text-white">Email</p>
               <a
-                href="mailto:info@rakavolt.com"
+                href={`mailto:${site.email}`}
                 className="break-all text-sm text-gray-400 transition hover:text-blue-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400 sm:text-base"
               >
-                info@rakavolt.com
+                {site.email}
               </a>
             </div>
           </li>
@@ -72,9 +67,8 @@ const ContactInfo = () => {
               </svg>
             </span>
             <div>
-              <p className="text-sm font-semibold text-white">Business Hours</p>
-              <p className="text-sm text-gray-400 sm:text-base">Monday - Saturday: 24/7</p>
-              <p className="text-sm text-gray-400 sm:text-base">Weekend: By appointment</p>
+              <p className="text-sm font-semibold text-white">Calls</p>
+              <p className="text-sm text-gray-400 sm:text-base">By appointment</p>
             </div>
           </li>
         </ul>

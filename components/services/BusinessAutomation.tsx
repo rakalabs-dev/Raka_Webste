@@ -30,7 +30,7 @@ const BusinessAutomation = () => {
                 </svg>
                 <div>
                   <h4 className="font-heading text-neutral-900 mb-1">Order Processing Automation</h4>
-                  <p className="text-neutral-600">blueuce order fulfillment time by 80% with automated workflows.</p>
+                  <p className="text-neutral-600">Significantly reduce manual order handling with automated workflows.</p>
                 </div>
               </div>
 
@@ -59,7 +59,7 @@ const BusinessAutomation = () => {
             {/* BUTTON */}
             <Link href="/contact">
               <button className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700 transition shadow-md">
-                Let's Start →
+                Let&apos;s Start →
               </button>
             </Link>
 

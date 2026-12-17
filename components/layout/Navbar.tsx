@@ -4,15 +4,9 @@ import Image from "next/image";
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import BookButton from '@/components/ui/BookButton';
+import { navLinks, site } from '@/lib/site';
 import MobileMenu from './MobileMenu';
-
-const navLinks = [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/services', label: 'Services' },
-    { href: '/portfolio', label: 'Portfolio' },
-    { href: '/contact', label: 'Contact' },
-];
 
 const isActivePath = (pathname: string, href: string) =>
     href === '/' ? pathname === '/' : pathname === href || pathname.startsWith(`${href}/`);
@@ -76,12 +70,12 @@ const Navbar = () => {
                         {/* Logo */}
                         <Link
                             href="/"
-                            aria-label="RAKA VOLT home"
+                            aria-label={`${site.name} home`}
                             className="shrink-0 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
                         >
                             <Image
                                 src="/pictures/HomePage/voltlogo.png"
-                                alt="RAKA VOLT"
+                                alt={site.name}
                                 width={160}
                                 height={50}
                                 priority
@@ -111,12 +105,7 @@ const Navbar = () => {
                         </ul>
 
                         {/* CTA */}
-                        <Link
-                            href="/contact"
-                            className="hidden items-center gap-2 rounded-xl bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:bg-blue-500 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 md:inline-flex"
-                        >
-                            Contact Us <span aria-hidden="true">→</span>
-                        </Link>
+                        <BookButton size="sm" className="hidden md:inline-flex" />
 
                         {/* Mobile menu button */}
                         <button

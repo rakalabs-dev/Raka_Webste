@@ -40,7 +40,7 @@ const ChatbotSolutions = () => {
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                 </svg>
                 <div>
-                  <h4 className="font-heading text-neutral-900 mb-1">24/7 Customer Support</h4>
+                  <h4 className="font-heading text-neutral-900 mb-1">Automated Customer Support</h4>
                   <p className="text-neutral-600">Provide instant answers to customer queries any time, any day.</p>
                 </div>
               </div>
@@ -69,7 +69,7 @@ const ChatbotSolutions = () => {
 
             {/* Call-to-Action */}
             <Link href="/contact" className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-medium px-6 py-3 rounded-lg transition">
-              Let's Build Your Chatbot
+              Let&apos;s Build Your Chatbot
             </Link>
 
           </div>

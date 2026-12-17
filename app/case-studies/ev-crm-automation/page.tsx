@@ -1,6 +1,17 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
+import { flags } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "EV Charger CRM Automation Case Study | RakaVolt",
+  "How RakaVolt brought scattered EV charger leads, customers and installations into one automated HubSpot CRM.",
+  "/case-studies/ev-crm-automation",
+);
 
 export default function EVCaseStudy() {
+  if (!flags.showProof) notFound();
+
     return (
         <section className="py-20 bg-black">
 
@@ -52,7 +63,7 @@ export default function EVCaseStudy() {
                 </div>
 
                 <p className="text-neutral-200 mb-10">
-                    <strong>Project Goal:</strong> Reduce manual tracking by at least 60%, improve data accuracy,
+                    <strong>Project Goal:</strong> Significantly reduce manual tracking, improve data accuracy,
                     and establish a single source of truth for all customer and installation data.
                 </p>
 
@@ -136,9 +147,9 @@ export default function EVCaseStudy() {
 
                 <div className="bg-neutral-900 p-8 rounded-2xl mb-10">
                     <ul className="space-y-3 text-neutral-200">
-                        <li>✔ 75% reduction in manual tracking workload</li>
-                        <li>✔ 90% faster customer data retrieval</li>
-                        <li>✔ 100% centralized visibility across installations</li>
+                        <li>✔ Significantly reduced manual tracking workload</li>
+                        <li>✔ Faster customer data retrieval</li>
+                        <li>✔ Centralized visibility across installations</li>
                         <li>✔ Significant reduction in duplicate records</li>
                         <li>✔ Fully automated lead processing</li>
                     </ul>
@@ -166,13 +177,13 @@ export default function EVCaseStudy() {
                             </tr>
                             <tr className="border-t border-neutral-800">
                                 <td className="p-4">Customer Lookup Time</td>
-                                <td className="p-4">10–15 Minutes</td>
-                                <td className="p-4">&lt; 60 Seconds</td>
+                                <td className="p-4">Slow, across several systems</td>
+                                <td className="p-4">Quick, from one record</td>
                             </tr>
                             <tr className="border-t border-neutral-800">
                                 <td className="p-4">Manual Tracking</td>
                                 <td className="p-4">High</td>
-                                <td className="p-4">Reduced by 75%</td>
+                                <td className="p-4">Significantly reduced</td>
                             </tr>
                             <tr className="border-t border-neutral-800">
                                 <td className="p-4">Lead Processing</td>

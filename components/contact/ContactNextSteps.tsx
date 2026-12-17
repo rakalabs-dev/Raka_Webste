@@ -30,7 +30,7 @@ const ContactNextSteps = () => {
               id="next-steps-title"
               className={`${headingFont} mb-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl`}
             >
-              From first message to <span className="text-blue-500">working system</span>
+              From first message to <span className="text-blue-500">a clear plan</span>
             </h2>
             <p className="text-base leading-relaxed text-gray-400 sm:text-lg">
               No pressure and no jargon. Just a clear conversation about where automation and AI

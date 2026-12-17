@@ -2,18 +2,23 @@ import AboutHero from "@/components/about/AboutHero";
 import AboutStory from "@/components/about/AboutStory";
 import Mission from "@/components/about/Mission";
 import Values from "@/components/about/Values";
-import ServicesCTA from "@/components/services/ServicesCTA";
-// import Founders from "@/components/about/Founders";
+import ClosingCTA from "@/components/ui/ClosingCTA";
+import { pageMetadata } from "@/lib/metadata";
+
+export const metadata = pageMetadata(
+  "About RakaVolt | A Solo Automation Studio for Renewable Energy",
+  "RakaVolt is a solo automation and AI studio that works only with renewable energy businesses. Solutions built around how you work, not generic developers.",
+  "/about",
+);
 
 export default function AboutPage() {
   return (
-    <div className="relative bg-black text-gray-300 [font-family:var(--font-body,ui-sans-serif,system-ui,sans-serif)]">
+    <>
       <AboutHero />
-      <AboutStory />
       <Mission />
-      {/* <Founders /> */}
       <Values />
-      <ServicesCTA />
-    </div>
+      <AboutStory />
+      <ClosingCTA />
+    </>
   );
 }

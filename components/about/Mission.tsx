@@ -7,9 +7,9 @@ const headingFont =
 
 const items = [
   {
-    label: "Mission",
-    title: "Make advanced automation and AI practical",
-    text: "Technology should make a business simpler, not more complicated. We take the automation and AI that big companies use and make it work for growing EV charging and renewable energy businesses, so quotes go out faster and fewer leads get lost.",
+    label: "Why we exist",
+    title: "Transform your business with the power of AI",
+    text: "Good people in this industry spend too much of the day copying data, chasing quotes and updating systems. We turn those daily repetitive tasks into automation, and use AI where it makes a real difference, so the time goes back into winning and delivering work.",
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="12" r="9" />
@@ -19,9 +19,9 @@ const items = [
     ),
   },
   {
-    label: "Vision",
-    title: "Enterprise-level systems for businesses of every size",
-    text: "We picture a world where any business, large or small, can use enterprise-level automation and AI to compete globally. Technology should be an enabler, not a barrier.",
+    label: "Who we work with",
+    title: "Renewable energy businesses, and nobody else",
+    text: "EV charging, solar and battery storage. Working in one industry means we already know how your quotes, surveys, installs and follow-ups fit together. We know our clients exactly, so we spend our time on your business instead of learning your industry.",
     icon: (
       <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.75} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z" />
@@ -33,13 +33,13 @@ const items = [
 
 const Mission = () => {
   return (
-    <section aria-label="Mission and vision" className="relative py-16 md:py-24">
+    <section aria-label="Why we exist and who we work with" className="relative py-16 md:py-24">
       <div className="mx-auto grid max-w-7xl 2xl:max-w-[1440px] grid-cols-1 gap-5 px-4 sm:px-6 md:grid-cols-2 lg:gap-6 lg:px-8">
         {items.map((item, i) => (
           <motion.article
             key={item.label}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            initial={{ y: 20 }}
+            whileInView={{ y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
             transition={{ delay: i * 0.12, duration: 0.5 }}
             className="relative overflow-hidden rounded-3xl border border-white/10 bg-gray-950/80 p-8 sm:p-10"

@@ -20,7 +20,7 @@ const CRMSolutions = () => {
             </h2>
 
             <p className="text-neutral-600 mb-6">
-              A powerful CRM isn't just about storing contacts—it's about building relationships that drive revenue. 
+              A powerful CRM isn&apos;t just about storing contacts—it&apos;s about building relationships that drive revenue. 
               We implement and optimize CRM systems that boost retention, increase lifetime value, and accelerate sales cycles.
             </p>
 
@@ -61,7 +61,7 @@ const CRMSolutions = () => {
             {/* CTA BUTTON */}
             <Link href="/contact">
               <button className="bg-purple-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-purple-700 transition shadow-md">
-                Let's Start →
+                Let&apos;s Start →
               </button>
             </Link>
 

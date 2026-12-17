@@ -1,6 +1,10 @@
 'use client';
 
 import { useState, useEffect } from 'react';
+import { services } from '@/lib/services';
+
+// Option text is sent to the Google Form as-is (free-text field).
+const serviceOptions = [...services.map((s) => s.title), 'General Inquiry', 'Others'];
 
 interface FormDataType {
   name: string;
@@ -17,7 +21,7 @@ const ContactForm = () => {
     email: '',
     phone: '',
     company: '',
-    service: 'Business Automation',
+    service: serviceOptions[0],
     message: ''
   });
 
@@ -90,7 +94,7 @@ const ContactForm = () => {
         email: '',
         phone: '',
         company: '',
-        service: 'Business Automation',
+        service: serviceOptions[0],
         message: ''
       });
 
@@ -123,7 +127,7 @@ const ContactForm = () => {
   return (
     <div className="rounded-3xl border border-white/10 bg-gray-950/80 p-6 shadow-[0_30px_80px_-30px_rgba(59,130,246,0.4)] sm:p-8 lg:p-10">
       <h2 className="mb-2 text-2xl font-bold tracking-tight text-white [font-family:var(--font-heading,ui-sans-serif,system-ui,sans-serif)] sm:text-3xl">
-        Send Us a Message
+        Send us a message
       </h2>
       <p className="mb-8 text-sm leading-relaxed text-gray-400 sm:text-base">
         Tell us where time is being lost in your business. The more detail you share, the more useful our reply will be.
@@ -137,8 +141,8 @@ const ContactForm = () => {
               <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           </span>
-          <p className="mb-2 text-lg font-semibold text-white">Thank you! Your message has been sent successfully.</p>
-          <p className="text-gray-400">Our team will contact you shortly.</p>
+          <p className="mb-2 text-lg font-semibold text-white">Thank you. Your message has been sent.</p>
+          <p className="text-gray-400">We will read it and get back to you by email.</p>
         </div>
       ) : (
         <>
@@ -217,7 +221,7 @@ const ContactForm = () => {
               </div>
             </div>
 
-            {/* SERVICE (option text is sent to the Google Form as-is) */}
+            {/* SERVICE */}
             <div>
               <label htmlFor="cf-service" className={labelStyle}>What can we help you with?</label>
               <div className="relative">
@@ -228,13 +232,9 @@ const ContactForm = () => {
                   onChange={handleChange}
                   className={`${inputStyle} appearance-none pr-10 [&>option]:bg-gray-900`}
                 >
-                  <option>Business Automation</option>
-                  <option>CRM Implementation</option>
-                  <option>Website Development</option>
-                  <option>Custom Workflows</option>
-                  <option>AI Integration</option>
-                  <option>General Inquiry</option>
-                  <option>Others</option>
+                  {serviceOptions.map((option) => (
+                    <option key={option}>{option}</option>
+                  ))}
                 </select>
                 <svg className="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
                   <path d="M5.3 7.3a1 1 0 0 1 1.4 0L10 10.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 0-1.4z" />
@@ -253,7 +253,7 @@ const ContactForm = () => {
                 value={formData.message}
                 onChange={handleChange}
                 className={`${inputStyle} resize-y`}
-                placeholder="Tell us about your project..."
+                placeholder="For example: we rebuild every quote by hand in a spreadsheet..."
               />
             </div>
 

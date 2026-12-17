@@ -2,6 +2,8 @@ import { projects } from "../../data/projects";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { flags } from "@/lib/site";
+import { pageMetadata } from "@/lib/metadata";
 
 type PageProps = {
   params: Promise<{
@@ -16,7 +18,17 @@ export async function generateStaticParams() {
   }));
 }
 
+export async function generateMetadata({ params }: PageProps) {
+  const { slug } = await params;
+  const project = projects.find((p) => p.slug === slug);
+  if (!flags.showProof || !project) notFound();
+
+  return pageMetadata(`${project.title} | RakaVolt`, project.shortDescription, `/portfolio/${slug}`);
+}
+
 export default async function ProjectDetail({ params }: PageProps) {
+  if (!flags.showProof) notFound();
+
   const { slug } = await params;
 
   const project = projects.find((p) => p.slug === slug);
