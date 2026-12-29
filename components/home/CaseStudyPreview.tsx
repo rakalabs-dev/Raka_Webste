@@ -9,19 +9,19 @@ const headingFont =
 const caseStudies = [
   {
     category: "EV Infrastructure",
-    title: "Centralized CRM & Automation for EV Charger Operations",
-    description:
-      "RakaVolt consolidated fragmented systems into a unified HubSpot CRM architecture, significantly reducing manual workload and enabling full operational visibility.",
-    href: "/case-studies/ev-crm-automation",
-    tags: ["HubSpot", "CRM", "Automation"],
-  },
-  {
-    category: "EV Infrastructure",
     title: "AutoVolt: From Home Survey to Installed EV Charger",
     description:
       "A guided home survey feeds a three-option quote, then payment, invoicing, delivery and installer briefing run as one automated flow, with email and SMS updates at every step.",
     href: "/case-studies/autovolt",
     tags: ["Zapier", "HubSpot", "Xero"],
+  },
+  {
+    category: "EV Infrastructure",
+    title: "BidiVolt: Bidirectional Charger Ordering with Network Approval",
+    description:
+      "The same automated survey-to-install flow, with a home check and DNSP approval gate after payment, so no bidirectional charger ships to a home that cannot be connected.",
+    href: "/case-studies/bidivolt",
+    tags: ["Zapier", "Approval gate", "Xero"],
   },
 ];
 

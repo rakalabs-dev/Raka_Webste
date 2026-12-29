@@ -6,6 +6,17 @@ const nextConfig: NextConfig = {
       // AutoQuote was replaced by AutoVolt.
       { source: "/case-studies/ev-autoquote", destination: "/case-studies/autovolt", permanent: true },
       { source: "/portfolio/autovolt-ev-survey-quoting", destination: "/case-studies/autovolt", permanent: true },
+      { source: "/portfolio/bidivolt-bidirectional-charger-ordering", destination: "/case-studies/bidivolt", permanent: true },
+      // Projects removed from the portfolio: send old links to the portfolio page.
+      { source: "/case-studies/ev-crm-automation", destination: "/portfolio", permanent: true },
+      ...[
+        "automated-quote-invoice-system",
+        "crm-ecommerce-automation-system",
+        "smart-automation-architecture-optimization-webhooks",
+        "automated-quote-customer-notification-system",
+        "ai-powered-hr-management-automation-n8n",
+        "hubspot-crm-transformation-1",
+      ].map((slug) => ({ source: `/portfolio/${slug}`, destination: "/portfolio", permanent: true })),
     ];
   },
   images: {

@@ -42,3 +42,6 @@ next-env.d.ts
 
 # LibreOffice lock files
 .~lock.*#
+
+# Project description documents are not published
+public/Projects/**/*.odt

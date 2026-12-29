@@ -37,7 +37,7 @@ export default function PortfolioPreview() {
           {projects.slice(0, 3).map((project, i) => (
             <li key={project.slug} className={i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}>
               <Link
-                href={`/portfolio/${project.slug}`}
+                href={project.href ?? `/portfolio/${project.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gray-950/70 transition duration-300 ease-out hover:border-blue-500/70 hover:shadow-[0_12px_40px_-8px_rgba(59,130,246,0.45)] focus-visible:border-blue-500/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 motion-safe:hover:-translate-y-1"
               >
                 <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-gray-900">
