@@ -1,6 +1,13 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      // AutoQuote was replaced by AutoVolt.
+      { source: "/case-studies/ev-autoquote", destination: "/case-studies/autovolt", permanent: true },
+      { source: "/portfolio/autovolt-ev-survey-quoting", destination: "/case-studies/autovolt", permanent: true },
+    ];
+  },
   images: {
     dangerouslyAllowSVG: true, // ✅ allow external SVG
     contentSecurityPolicy: "default-src 'self'; script-src 'none'; sandbox;", // ✅ required for safety

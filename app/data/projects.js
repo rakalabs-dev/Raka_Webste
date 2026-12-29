@@ -1,5 +1,41 @@
 export const projects = [
   {
+    slug: "autovolt-ev-survey-quoting",
+    // Featured project: the card opens the full case study instead of /portfolio/[slug].
+    href: "/case-studies/autovolt",
+    title: "AutoVolt – EV Survey Quoting (Demo Build)",
+    shortDescription:
+      "One guided journey from a short home survey to an installed EV charger: a three-option quote, payment, delivery and installation, automated end to end with Zapier, HubSpot and Xero.",
+
+    image: "/Projects/AutoVolt/thumbnail.png",
+
+    content: {
+      problem:
+        "Most customers buying an EV charger online don't know which one suits their home. Retailers answer the same questions repeatedly, build quotes by hand and pass installers incomplete job details.",
+
+      solution:
+        "A guided home survey feeds a designed quote with one recommended charger and two alternatives. Payment, invoicing, delivery handoff, installer briefing and job closing then run as one connected, automated flow with email and SMS updates at every step.",
+
+      features: [
+        "Guided home survey (phase supply, solar, location, cable length)",
+        "Three-option quote: one recommendation plus two alternatives",
+        "Automatic Xero invoicing and paid-invoice emails",
+        "Automated delivery partner handoff",
+        "Installer job quote with home details and materials",
+        "Automatic job closing 5 days after installation",
+      ],
+
+      techStack: ["Zapier", "HubSpot", "Xero", "Google Sheets", "Outlook", "SMS"],
+
+      impact: [
+        "Less manual quoting (design goal)",
+        "Fewer customer questions (design goal)",
+        "Better installer briefs (design goal)",
+        "Customers kept informed at every step (design goal)",
+      ],
+    },
+  },
+  {
     slug: "automated-quote-invoice-system",
     title: "Automated Quote & Invoice Generation System",
     shortDescription:

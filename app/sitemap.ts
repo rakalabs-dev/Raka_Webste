@@ -8,9 +8,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   if (flags.showProof) {
     paths.push(
       "/portfolio",
-      ...projects.map((project) => `/portfolio/${project.slug}`),
+      ...projects.filter((project) => !project.href).map((project) => `/portfolio/${project.slug}`),
       "/case-studies/ev-crm-automation",
-      "/case-studies/ev-autoquote",
+      "/case-studies/autovolt",
     );
   }
 

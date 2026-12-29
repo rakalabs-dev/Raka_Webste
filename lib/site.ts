@@ -13,8 +13,10 @@ export const site = {
 export const flags = {
   /** Website development service: home cards, Services page, footer and contact dropdown. */
   showWebServices: false,
-  /** Testimonials, Case Studies and Portfolio: nav, home, footer, sitemap and the pages themselves. */
-  showProof: false,
+  /** Case Studies and Portfolio: nav, home, footer, sitemap and the pages themselves. */
+  showProof: true,
+  /** Testimonials section on the home page. */
+  showTestimonials: false,
 };
 
 /** Only links with a real URL are rendered. Paste the profile or page URL to bring one back. */

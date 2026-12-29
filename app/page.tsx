@@ -28,9 +28,9 @@ export default function Home() {
         <>
           <CaseStudyPreview />
           <PortfolioPreview />
-          <TrustSection />
         </>
       )}
+      {flags.showTestimonials && <TrustSection />}
       <ClosingCTA />
     </>
   );

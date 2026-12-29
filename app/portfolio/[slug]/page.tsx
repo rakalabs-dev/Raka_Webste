@@ -13,7 +13,7 @@ type PageProps = {
 
 // ✅ Important for production (prevents 404 on Vercel)
 export async function generateStaticParams() {
-  return projects.map((project) => ({
+  return projects.filter((project) => !project.href).map((project) => ({
     slug: project.slug,
   }));
 }

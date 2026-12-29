@@ -33,10 +33,10 @@ export default function PortfolioPage() {
           {projects.map((project) => (
             <Link
               key={project.slug}
-              href={`/portfolio/${project.slug}`}
+              href={project.href ?? `/portfolio/${project.slug}`}
               className="group overflow-hidden rounded-2xl border border-blue-700 bg-gray-950 transition-all duration-300 hover:shadow-2xl"
             >
-              <div className="relative h-56 w-full overflow-hidden">
+              <div className="relative aspect-video w-full overflow-hidden">
                 <Image
                   src={project.image}
                   alt={project.title}

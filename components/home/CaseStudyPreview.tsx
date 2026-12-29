@@ -16,12 +16,12 @@ const caseStudies = [
     tags: ["HubSpot", "CRM", "Automation"],
   },
   {
-    category: "EV Infrastructure",
-    title: "End-to-End EV Auto Quote & CRM Automation System",
+    category: "EV Infrastructure · Demo build",
+    title: "AutoVolt: From Home Survey to Installed EV Charger",
     description:
-      "RakaVolt built a fully automated EV Auto Quote system by integrating CRM, payments, invoicing, and installer scheduling into a unified workflow, significantly reducing manual workload and enabling real-time operational visibility.",
-    href: "/case-studies/ev-autoquote",
-    tags: ["Quoting", "Payments", "Scheduling"],
+      "A guided home survey feeds a three-option quote, then payment, invoicing, delivery and installer briefing run as one automated flow, with email and SMS updates at every step.",
+    href: "/case-studies/autovolt",
+    tags: ["Zapier", "HubSpot", "Xero"],
   },
 ];
 
