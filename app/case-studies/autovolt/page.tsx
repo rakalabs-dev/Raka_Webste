@@ -155,9 +155,6 @@ export default function AutoVoltCaseStudy() {
             <span className="rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
               Case study · EV Infrastructure
             </span>
-            <span className="rounded-full border border-emerald-400/30 bg-emerald-400/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-emerald-300">
-              Demo build
-            </span>
           </div>
           <h1 className="font-heading mb-5 text-4xl font-bold leading-tight tracking-tight text-white md:text-6xl">
             <span className="text-blue-500">AutoVolt</span>: EV Survey Quoting

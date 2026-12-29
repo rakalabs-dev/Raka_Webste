@@ -3,7 +3,7 @@ export const projects = [
     slug: "autovolt-ev-survey-quoting",
     // Featured project: the card opens the full case study instead of /portfolio/[slug].
     href: "/case-studies/autovolt",
-    title: "AutoVolt – EV Survey Quoting (Demo Build)",
+    title: "AutoVolt – EV Survey Quoting",
     shortDescription:
       "One guided journey from a short home survey to an installed EV charger: a three-option quote, payment, delivery and installation, automated end to end with Zapier, HubSpot and Xero.",
 

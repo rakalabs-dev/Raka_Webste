@@ -16,7 +16,7 @@ const caseStudies = [
     tags: ["HubSpot", "CRM", "Automation"],
   },
   {
-    category: "EV Infrastructure · Demo build",
+    category: "EV Infrastructure",
     title: "AutoVolt: From Home Survey to Installed EV Charger",
     description:
       "A guided home survey feeds a three-option quote, then payment, invoicing, delivery and installer briefing run as one automated flow, with email and SMS updates at every step.",
