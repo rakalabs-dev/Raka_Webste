@@ -7,6 +7,7 @@ const nextConfig: NextConfig = {
       { source: "/case-studies/ev-autoquote", destination: "/case-studies/autovolt", permanent: true },
       { source: "/portfolio/autovolt-ev-survey-quoting", destination: "/case-studies/autovolt", permanent: true },
       { source: "/portfolio/bidivolt-bidirectional-charger-ordering", destination: "/case-studies/bidivolt", permanent: true },
+      { source: "/portfolio/partnervolt-partner-led-charger-sales", destination: "/case-studies/partnervolt", permanent: true },
       // Projects removed from the portfolio: send old links to the portfolio page.
       { source: "/case-studies/ev-crm-automation", destination: "/portfolio", permanent: true },
       ...[

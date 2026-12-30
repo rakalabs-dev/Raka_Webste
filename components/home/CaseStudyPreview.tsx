@@ -23,6 +23,14 @@ const caseStudies = [
     href: "/case-studies/bidivolt",
     tags: ["Zapier", "Approval gate", "Xero"],
   },
+  {
+    category: "EV Infrastructure",
+    title: "PartnerVolt: Selling EV Chargers Through Partner Businesses",
+    description:
+      "Customers fill in a survey at a partner's premises, the retailer automates everything from quote to install, and zero-dollar record invoices make weekly partner billing clear.",
+    href: "/case-studies/partnervolt",
+    tags: ["B2B2C", "Zapier", "Xero"],
+  },
 ];
 
 const CaseStudyPreview = () => {
@@ -46,7 +54,7 @@ const CaseStudyPreview = () => {
           </p>
         </div>
 
-        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-6">
+        <ul className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3 lg:gap-6">
           {caseStudies.map((cs, index) => (
             <motion.li
               key={cs.href}

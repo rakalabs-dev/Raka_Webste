@@ -16,8 +16,17 @@ export type CaseStudy = {
   survey: {
     rules: [string, string][];
     priceNote: string;
-    scenario: string;
+    scenario?: string;
     scenarioNote?: string;
+  };
+  /** Optional section explaining who is involved, e.g. a partner sales model. */
+  parties?: {
+    eyebrow: string;
+    title: string;
+    intro: string;
+    rows: { who: string; experience: string; does: string }[];
+    note: Item;
+    footnote?: string;
   };
   /** Optional extra stage, e.g. a manual approval gate. */
   gate?: { eyebrow: string; title: string; intro: string; steps: Item[]; prevents: string };
@@ -31,6 +40,8 @@ export type CaseStudy = {
   tools: [string, string][];
   goals: Item[];
   setup: [string, string][];
+  /** Optional legal, privacy or accounting points to check before launch. */
+  considerations?: { intro: string; items: Item[] };
   limits: string;
   role: string;
 };
@@ -168,11 +179,12 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
               </tbody>
             </table>
           </div>
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className={`grid gap-4 ${cs.survey.scenario ? "md:grid-cols-2" : ""}`}>
             <div className="rounded-2xl border border-blue-500/30 bg-blue-500/5 p-6">
               <h3 className="font-heading mb-2 text-lg font-semibold text-white">Three options, one simple price logic</h3>
               <p className="text-sm leading-relaxed text-neutral-300">{cs.survey.priceNote}</p>
             </div>
+            {cs.survey.scenario && (
             <div className={`${card} p-6`}>
               <h3 className="font-heading mb-2 text-lg font-semibold text-white">Sample scenario</h3>
               <p className="text-sm leading-relaxed text-neutral-300">{cs.survey.scenario}</p>
@@ -184,8 +196,35 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
                 are fictional.
               </p>
             </div>
+            )}
           </div>
         </section>
+
+        {/* Optional parties */}
+        {cs.parties && (
+          <section className="mb-20">
+            <SectionHeading eyebrow={cs.parties.eyebrow} title={cs.parties.title} />
+            <Lead>{cs.parties.intro}</Lead>
+            <div className="grid gap-4 md:grid-cols-3">
+              {cs.parties.rows.map((r) => (
+                <div key={r.who} className={`${card} flex flex-col p-6`}>
+                  <h3 className="font-heading mb-4 text-lg font-semibold text-white">{r.who}</h3>
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">What they experience</p>
+                  <p className="mb-4 text-sm leading-relaxed text-neutral-400">{r.experience}</p>
+                  <p className="mb-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">What they do</p>
+                  <p className="text-sm leading-relaxed text-neutral-400">{r.does}</p>
+                </div>
+              ))}
+            </div>
+            <div className="mt-6 rounded-2xl border border-emerald-400/30 bg-emerald-400/5 p-6">
+              <h3 className="font-heading mb-2 text-lg font-semibold text-white">{cs.parties.note.title}</h3>
+              <p className="text-sm leading-relaxed text-neutral-300">{cs.parties.note.text}</p>
+              {cs.parties.footnote && (
+                <p className="mt-3 text-sm leading-relaxed text-neutral-400">{cs.parties.footnote}</p>
+              )}
+            </div>
+          </section>
+        )}
 
         {/* Optional gate */}
         {cs.gate && (
@@ -294,6 +333,20 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
               </div>
             ))}
           </dl>
+          {cs.considerations && (
+            <div className="mt-6 rounded-2xl border border-white/10 bg-gray-950/70 p-6">
+              <h3 className="font-heading mb-2 text-lg font-semibold text-white">Points to confirm before launch</h3>
+              <p className="mb-4 text-sm leading-relaxed text-neutral-400">{cs.considerations.intro}</p>
+              <ul className="grid gap-4 md:grid-cols-3">
+                {cs.considerations.items.map((c) => (
+                  <li key={c.title}>
+                    <p className="mb-1 font-semibold text-white">{c.title}</p>
+                    <p className="text-sm leading-relaxed text-neutral-400">{c.text}</p>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
           <div className="mt-6 rounded-2xl border border-amber-400/20 bg-amber-400/5 p-5 text-sm leading-relaxed text-neutral-300">
             <strong className="text-white">Limits and next steps.</strong> {cs.limits}
           </div>
@@ -309,8 +362,8 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-neutral-400">About this demo</p>
             <ul className="space-y-2 text-sm leading-relaxed text-neutral-400">
               <li>
-                Everything shown uses sample data and a fictional brand. No real customers, prices, suppliers or
-                screenshots appear.
+                Everything shown uses sample data and a fictional brand. No real customers, partners, prices,
+                suppliers or screenshots appear.
               </li>
               <li>No measured results are claimed.</li>
               <li>Charger names are used for illustration only.</li>

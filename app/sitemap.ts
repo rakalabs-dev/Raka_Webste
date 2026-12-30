@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...projects.filter((project) => !project.href).map((project) => `/portfolio/${project.slug}`),
       "/case-studies/autovolt",
       "/case-studies/bidivolt",
+      "/case-studies/partnervolt",
     );
   }
 

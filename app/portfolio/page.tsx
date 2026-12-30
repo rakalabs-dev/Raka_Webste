@@ -29,7 +29,7 @@ export default function PortfolioPage() {
           </p>
         </header>
 
-        <section className="mx-auto grid max-w-6xl grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mx-auto grid max-w-5xl grid-cols-1 gap-10 sm:grid-cols-2">
           {projects.map((project) => (
             <Link
               key={project.slug}

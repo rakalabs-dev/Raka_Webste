@@ -71,6 +71,42 @@ export const projects = [
       ],
     },
   },
+  {
+    slug: "partnervolt-partner-led-charger-sales",
+    // Featured project: the card opens the full case study instead of /portfolio/[slug].
+    href: "/case-studies/partnervolt",
+    title: "PartnerVolt – Partner-Led Charger Sales",
+    shortDescription:
+      "EV chargers sold through partner businesses: the customer fills in a survey at the partner, the retailer automates quote to install, and zero-dollar record invoices make weekly partner billing clear.",
+
+    image: "/Projects/PartnerVolt/thumbnail.png",
+
+    content: {
+      problem:
+        "Partner businesses have customers who need home chargers but don't want to run the sale, and the retailer needs every order traced back to the partner who brought it in.",
+
+      solution:
+        "An on-site survey at the partner feeds a three-option quote. Payment, invoicing, delivery and installation run automatically, and a zero-dollar Xero invoice records each sale against its partner for weekly billing.",
+
+      features: [
+        "Survey hosted at partner businesses, tagged to each partner",
+        "Three-option quote: one recommendation plus two alternatives",
+        "Customer paid invoice plus zero-dollar partner record invoice",
+        "Automated delivery partner handoff and installer job quote",
+        "Weekly partner billing from the week's records",
+        "Automatic job closing 5 days after installation",
+      ],
+
+      techStack: ["Zapier", "HubSpot", "Xero", "Google Sheets", "Outlook", "SMS"],
+
+      impact: [
+        "A new sales channel through partners (design goal)",
+        "Clear partner billing (design goal)",
+        "Less manual quoting (design goal)",
+        "Customers kept informed at every step (design goal)",
+      ],
+    },
+  },
     {
       slug: "revtalk-ai-support-1",
       title: "RevTalk – AI-Powered EV Charger Support Chatbot",

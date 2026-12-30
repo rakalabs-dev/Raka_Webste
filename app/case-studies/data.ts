@@ -262,3 +262,160 @@ export const bidivolt: CaseStudy = {
     "In the original design, the home check, DNSP approval, installer selection and exception handling are manual, and failed runs are found by checking the logs daily. A new build could add a reminder when the customer's photos haven't arrived and automatic alerts when a run fails.",
   role: "RakaVolt designed the end-to-end process, including the home check and DNSP approval step, and built the automation layer: the Zapier flows, Xero invoicing, the delivery handoff and every customer message. For this demo we also built the survey front end and the installer job quote from scratch.",
 };
+
+export const partnervolt: CaseStudy = {
+  name: "PartnerVolt",
+  subtitle: "Partner-Led Charger Sales",
+  intro:
+    "An EV charger retailer sells to the customers of other businesses. The customer fills in a survey at the partner's premises, the retailer handles everything after that, and a zero-dollar record invoice makes weekly partner billing clear.",
+  video: {
+    src: "/Projects/PartnerVolt/partnervolt-promo.mp4",
+    poster: "/Projects/PartnerVolt/thumbnail.png",
+    caption: "45-second walkthrough of the PartnerVolt demo. Sample data and a fictional brand throughout.",
+  },
+  overview: [
+    { label: "Business model", value: "B2B2C: the retailer sells to the customers of partner businesses" },
+    { label: "Client type", value: "Online EV charger retailer with installation, Australia, selling through partners" },
+    { label: "Journey", value: "Survey at partner → Quote → Pay → Deliver → Install → Partner billing" },
+    { label: "Tools", value: "Zapier, HubSpot, Xero, Google Sheets, Outlook, SMS" },
+  ],
+  problem: {
+    title: "Partners have the customers, but not the time to sell chargers",
+    intro:
+      "A partner business already has customers in front of it, and many of them need a home charger. But the partner doesn't want to run quoting, payment, delivery and installation, and the retailer needs every sale traced back to the partner who brought it in, or partner billing becomes guesswork.",
+    items: [
+      { who: "the customer", text: "Faces a confusing choice, made on the spot while buying something else." },
+      {
+        who: "the partner",
+        text: "Wants no extra work or stock, and a clear record of the sales they brought in.",
+      },
+      {
+        who: "the retailer",
+        text: "Quotes by hand and has no clean way to bill each partner for the orders they generated.",
+      },
+    ],
+  },
+  journey: {
+    intro:
+      "The customer fills in a short survey at the partner's business and goes on their way. Everything after that happens in the retailer's back office, with email and SMS updates at every step.",
+    steps: [
+      {
+        title: "Survey at partner",
+        text: "The customer answers a few questions about their home at the partner's business. The retailer receives every detail in the background.",
+      },
+      journeyStart[1],
+      {
+        title: "Pay",
+        text: "The customer picks a charger and pays. A paid invoice goes to the customer, and a matching zero-dollar invoice is recorded for the partner.",
+      },
+      ...journeyEnd,
+      {
+        title: "Partner billing",
+        text: "Each partner's zero-dollar invoices show how many orders they brought in that week, so weekly billing is clear for both sides.",
+        highlight: true,
+      },
+    ],
+  },
+  survey: { rules: surveyRules, priceNote },
+  parties: {
+    eyebrow: "How the partner model works",
+    title: "Three parties, one traceable order",
+    intro:
+      "Each party sees something different. Every survey is linked to the partner it came from, so each order is counted against the right partner.",
+    rows: [
+      {
+        who: "Customer",
+        experience: "A normal ordering journey: quote, payment, delivery and installation, with email and SMS updates.",
+        does: "Fills in the survey at the partner, then chooses a charger and pays.",
+      },
+      {
+        who: "Partner",
+        experience: "A simple introduction for their customers, plus a weekly record of what was sold through them.",
+        does: "Hosts the survey at their business.",
+      },
+      {
+        who: "Retailer",
+        experience: "Every order arrives with the customer's details and the partner it came from.",
+        does: "Runs the quote, payment, delivery and installation, and bills partners weekly.",
+      },
+    ],
+    note: {
+      title: "The zero-dollar partner invoice",
+      text: "When the customer's paid invoice is created in Xero, a second invoice is created for the partner with the price set to $0. No money is due on it: it records that the order was sold through that partner, and the week's records become the basis for weekly billing.",
+    },
+    footnote: "The customer never sees the partner billing, because it all happens in the back office.",
+  },
+  pipeline: {
+    title: "Two triggers, every sale traced to its partner",
+    intro:
+      "Zapier starts everything from two events: a survey submission at the partner's location and a confirmed payment. People stay in the loop for installer selection and partner billing.",
+    steps: [
+      {
+        step: "Survey submitted at the partner",
+        by: "Customer",
+        byLabel: "Customer",
+        trigger: "Trigger 1",
+        notes: "Creates the contact and deal in HubSpot, linked to the partner, and logs the answers in Sheets",
+      },
+      ...salesSteps.slice(1, 2),
+      { step: "Customer invoice generated", by: "Automatic", byLabel: "Automatic", notes: "Created in Xero" },
+      ...salesSteps.slice(3),
+      {
+        step: "Partner record invoice created",
+        by: "Automatic",
+        byLabel: "Automatic",
+        notes: "Xero, price set to $0, created alongside the customer's paid invoice",
+      },
+      ...fulfilmentSteps,
+      { step: "Weekly partner billing", by: "Team", byLabel: "Team", notes: "Based on the week's zero-dollar partner invoices" },
+    ],
+    footer: pipelineFooter,
+  },
+  exceptions: [
+    { title: "Failed payment or automation error", text: "Automation logs are checked daily and any step is rerun when needed." },
+    { title: "Installer declines", text: "The team reassigns the job manually." },
+    { title: "Delivery delay", text: "The customer is given a delivery window rather than a fixed date." },
+  ],
+  tools: [
+    ["Website survey form", "Collects the customer's answers at the partner and starts the flow"],
+    ["Zapier", "Connects every tool and runs the automations from two triggers"],
+    ["HubSpot", "CRM for contacts and deals, each linked to the partner it came from"],
+    ["Google Sheets", "Logs quotes, payments, deliveries and partner orders"],
+    ["Outlook", "Sends quotes and customer emails"],
+    ["SMS messaging", "Sends text updates at each step"],
+    ["Xero", "Creates the customer's paid invoice and the zero-dollar partner record invoice"],
+    ["Delivery partner", "Ships the charger and accessories to the customer"],
+    ["Job status tracker", "Shows the current stage of each job"],
+  ],
+  goals: [
+    { title: "A new sales channel", text: "Every partner's customers become potential orders, without the partner running the sale." },
+    { title: "Clear partner billing", text: "Each order is recorded against its partner, so the weekly bill can be checked against the records." },
+    ...commonGoals.slice(0, 4),
+  ],
+  setup: [
+    ["Charger catalogue", "Models, prices and the rules for which home suits which charger."],
+    ["Installation pricing", "How the installation price is set and what it includes."],
+    ["Partner list and survey access", "The partners taking part and how each offers the survey (link, QR code or tablet), tagged so every survey traces to its partner."],
+    ["Survey questions", "Agreed wording that matches the catalogue rules."],
+    ["Partner billing terms", "What the weekly bill is based on and when it is issued."],
+    ["Accounts and access", "CRM, accounting, email, spreadsheet and automation tools, plus the online payment method."],
+    ["Delivery and installer process", "The delivery partner, the installer list and how jobs are offered."],
+    ["Message templates", "Email and SMS wording for each step."],
+    ["An owner for exceptions", "Someone who checks the logs and handles declined installers and failed runs."],
+  ],
+  considerations: {
+    intro:
+      "These should be checked with the partner, an accountant and a lawyer, as the right answers depend on the business and its location.",
+    items: [
+      { title: "Seller clarity", text: "Customers should be clear about who they are buying from and what the partner's role is." },
+      {
+        title: "Privacy and consent",
+        text: "The survey collects personal and home details, so customers need a clear privacy notice and consent, including any sharing between partner and retailer.",
+      },
+      { title: "Zero-dollar invoices", text: "Confirm with an accountant how record-only invoices are treated in the books and for tax." },
+    ],
+  },
+  limits:
+    "In the original design, installer selection and exception handling are manual, and failed runs are found by checking the logs daily. A new build could generate the weekly partner statement automatically from the records and send alerts when a run fails.",
+  role: "RakaVolt designed the end-to-end process, including the partner survey and the zero-dollar partner invoice, and built the automation layer: the Zapier flows, Xero invoicing, the delivery handoff and every customer message. For this demo we also built the survey front end and the installer job quote from scratch.",
+};
