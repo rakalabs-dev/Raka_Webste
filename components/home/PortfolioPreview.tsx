@@ -33,20 +33,20 @@ export default function PortfolioPreview() {
           </Link>
         </div>
 
-        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6">
-          {projects.slice(0, 3).map((project, i) => (
-            <li key={project.slug} className={i === 2 ? "sm:col-span-2 lg:col-span-1" : ""}>
+        <ul className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
+          {projects.slice(0, 4).map((project) => (
+            <li key={project.slug}>
               <Link
                 href={project.href ?? `/portfolio/${project.slug}`}
                 className="group flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-gray-950/70 transition duration-300 ease-out hover:border-blue-500/70 hover:shadow-[0_12px_40px_-8px_rgba(59,130,246,0.45)] focus-visible:border-blue-500/70 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 motion-safe:hover:-translate-y-1"
               >
-                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/10 bg-gray-900">
+                <div className="relative aspect-video w-full overflow-hidden border-b border-white/10 bg-gray-900">
                   <Image
                     src={project.image}
                     alt={project.title}
                     fill
-                    sizes="(min-width: 1024px) 400px, (min-width: 640px) 50vw, 92vw"
-                    className="object-cover object-top transition duration-500 motion-safe:group-hover:scale-105"
+                    sizes="(min-width: 1024px) 340px, (min-width: 640px) 50vw, 92vw"
+                    className="object-cover transition duration-500 motion-safe:group-hover:scale-105"
                   />
                 </div>
                 <div className="flex flex-1 flex-col p-6">
@@ -65,7 +65,7 @@ export default function PortfolioPreview() {
                     )}
                   </p>
                   <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-blue-400 transition-colors group-hover:text-blue-300">
-                    View project
+                    {project.href ? "Read case study" : "View project"}
                     <span aria-hidden="true" className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5">
                       →
                     </span>

@@ -2,7 +2,6 @@ import Hero from "@/components/home/Hero";
 import ServicesOverview from "@/components/home/ServicesOverview";
 import WhyRenewable from "@/components/home/WhyRenewable";
 import Technologies from "@/components/home/Technologies";
-import CaseStudyPreview from "@/components/home/CaseStudyPreview";
 import PortfolioPreview from "@/components/home/PortfolioPreview";
 import TrustSection from "@/components/home/TrustSection";
 import HowItWorks from "@/components/ui/HowItWorks";
@@ -24,12 +23,7 @@ export default function Home() {
       <HowItWorks />
       <WhyRenewable />
       <Technologies />
-      {flags.showProof && (
-        <>
-          <CaseStudyPreview />
-          <PortfolioPreview />
-        </>
-      )}
+      {flags.showProof && <PortfolioPreview />}
       {flags.showTestimonials && <TrustSection />}
       <ClosingCTA />
     </>
