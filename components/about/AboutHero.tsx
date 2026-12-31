@@ -9,7 +9,7 @@ const headingFont =
 
 const AboutHero = () => {
   return (
-    <section className="relative overflow-hidden py-16 md:py-24">
+    <section className="relative overflow-hidden max-md:text-center py-16 md:py-24">
       <div
         className="pointer-events-none absolute left-1/2 top-0 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-blue-600/15 blur-3xl"
         aria-hidden="true"
@@ -30,7 +30,7 @@ const AboutHero = () => {
           >
             We give you <span className="text-blue-500">solutions</span>, not generic developers
           </h1>
-          <p className="mb-8 max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
+          <p className="mb-8 max-w-xl max-md:mx-auto text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
             RakaVolt is a solo automation and AI studio for renewable energy businesses. We look at how
             your business runs and what it could become, then build the workflows that get it there.
           </p>

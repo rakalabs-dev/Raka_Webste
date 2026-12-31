@@ -68,7 +68,7 @@ const TrustSection = () => {
   const showControls = thumb.width < 99.5;
 
   return (
-    <section aria-labelledby="trust-title" className="relative py-16 md:py-24">
+    <section aria-labelledby="trust-title" className="section-divider relative py-16 md:py-24">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-white/10 bg-gray-900/60 px-5 py-12 sm:px-8 md:py-16 lg:px-10">
           <div className="mx-auto mb-12 max-w-2xl text-center">

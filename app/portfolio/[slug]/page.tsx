@@ -39,7 +39,7 @@ export default async function ProjectDetail({ params }: PageProps) {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-950 to-black py-16 px-6">
-      <div className="max-w-7xl mx-auto bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-blue-100">
+      <div className="max-w-7xl mx-auto max-md:text-center bg-white rounded-3xl shadow-xl p-8 md:p-12 border border-blue-100">
 
         <Link
           href="/portfolio"
@@ -83,7 +83,7 @@ export default async function ProjectDetail({ params }: PageProps) {
           </div>
         </div>
 
-        <section className="mt-12">
+        <section className="section-divider relative mt-12 max-md:pt-12">
           <h2 className="text-xl font-semibold text-blue-700 mb-6">
             Key Features
           </h2>
@@ -99,11 +99,11 @@ export default async function ProjectDetail({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="mt-12">
+        <section className="section-divider relative mt-12 max-md:pt-12">
           <h2 className="text-xl font-semibold text-blue-700 mb-6">
             Tech Stack
           </h2>
-          <div className="flex flex-wrap gap-3">
+          <div className="flex flex-wrap gap-3 max-md:justify-center">
             {project.content.techStack.map((tech, i) => (
               <span
                 key={i}
@@ -115,7 +115,7 @@ export default async function ProjectDetail({ params }: PageProps) {
           </div>
         </section>
 
-        <section className="mt-12">
+        <section className="section-divider relative mt-12 max-md:pt-12">
           <h2 className="text-xl font-semibold text-blue-700 mb-6">
             Impact
           </h2>

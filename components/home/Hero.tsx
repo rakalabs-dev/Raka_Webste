@@ -16,7 +16,7 @@ export default function Hero() {
       />
 
       <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.15fr_1fr] lg:gap-16 lg:px-8 2xl:max-w-[1440px]">
-        <div>
+        <div className="max-md:text-center">
           <Eyebrow>Renewable energy only</Eyebrow>
           <h1
             id="hero-title"
@@ -28,7 +28,7 @@ export default function Hero() {
             </span>{" "}
             out of your EV or solar business
           </h1>
-          <p className="mb-8 max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
+          <p className="mb-8 max-w-xl max-md:mx-auto text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
             We analyze your business potential first, then build end-to-end automated workflows that
             significantly reduce manual workload. You get a solution that fits your business, not a
             generic developer.

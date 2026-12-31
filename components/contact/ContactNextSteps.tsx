@@ -18,7 +18,7 @@ const steps = [
 
 const ContactNextSteps = () => {
   return (
-    <section aria-labelledby="next-steps-title" className="relative py-16 md:py-24">
+    <section aria-labelledby="next-steps-title" className="section-divider relative py-16 max-md:text-center md:py-24">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
         <div className="rounded-3xl border border-white/10 bg-gray-900/60 px-5 py-12 sm:px-8 md:py-16 lg:px-10">
           <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -41,7 +41,7 @@ const ContactNextSteps = () => {
           <ol className="grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-6">
             {steps.map((s, i) => (
               <li key={s.title} className="relative rounded-2xl border border-white/10 bg-gray-950/70 p-6 sm:p-7">
-                <span className="mb-4 flex h-10 w-10 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 font-mono text-sm text-blue-300">
+                <span className="mb-4 max-md:mx-auto flex h-10 w-10 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 font-mono text-sm text-blue-300">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className={`${headingFont} mb-2 text-lg font-semibold text-white`}>{s.title}</h3>

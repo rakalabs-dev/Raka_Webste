@@ -33,7 +33,7 @@ const items = [
 
 const Mission = () => {
   return (
-    <section aria-label="Why we exist and who we work with" className="relative py-16 md:py-24">
+    <section aria-label="Why we exist and who we work with" className="section-divider relative py-16 max-md:text-center md:py-24">
       <div className="mx-auto grid max-w-7xl 2xl:max-w-[1440px] grid-cols-1 gap-5 px-4 sm:px-6 md:grid-cols-2 lg:gap-6 lg:px-8">
         {items.map((item, i) => (
           <motion.article
@@ -49,7 +49,7 @@ const Mission = () => {
               aria-hidden="true"
             />
             <div className="relative">
-              <div className="mb-6 flex items-center gap-3">
+              <div className="mb-6 flex items-center gap-3 max-md:flex-col">
                 <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
                   {item.icon}
                 </span>

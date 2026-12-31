@@ -18,7 +18,7 @@ const iconProps = {
 
 const ContactInfo = () => {
   return (
-    <div className="flex flex-col gap-5">
+    <div className="flex flex-col gap-5 max-md:text-center">
       {/* Book a call */}
       <div className="relative overflow-hidden rounded-3xl border border-blue-500/30 bg-gray-950/80 p-6 sm:p-8">
         <div
@@ -42,7 +42,7 @@ const ContactInfo = () => {
       <div className="rounded-3xl border border-white/10 bg-gray-950/70 p-6 sm:p-8">
         <h2 className={`${headingFont} mb-6 text-xl font-bold text-white sm:text-2xl`}>Get in touch</h2>
         <ul className="space-y-5">
-          <li className="flex items-start gap-4">
+          <li className="flex items-start gap-4 max-md:flex-col max-md:items-center max-md:gap-2">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
               <svg {...iconProps}>
                 <rect x="3" y="5" width="18" height="14" rx="2" />
@@ -59,7 +59,7 @@ const ContactInfo = () => {
               </a>
             </div>
           </li>
-          <li className="flex items-start gap-4">
+          <li className="flex items-start gap-4 max-md:flex-col max-md:items-center max-md:gap-2">
             <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
               <svg {...iconProps}>
                 <circle cx="12" cy="12" r="9" />

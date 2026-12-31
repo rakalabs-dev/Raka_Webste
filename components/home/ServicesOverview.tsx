@@ -16,7 +16,7 @@ const icons: Record<Service["id"], ReactNode> = {
 };
 
 const ServicesOverview = () => (
-  <section aria-labelledby="services-overview-title" className="relative py-16 md:py-24">
+  <section aria-labelledby="services-overview-title" className="section-divider relative py-16 md:py-24">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
       <SectionHeading
         id="services-overview-title"
@@ -36,9 +36,9 @@ const ServicesOverview = () => (
           <li key={service.id}>
             <Link
               href={`/services#${service.id}`}
-              className="group flex h-full flex-col rounded-2xl border border-white/10 bg-gray-950/70 p-6 transition duration-300 ease-out hover:border-blue-500/70 hover:shadow-[0_12px_40px_-8px_rgba(59,130,246,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 motion-safe:hover:-translate-y-1 lg:p-8"
+              className="group flex h-full flex-col max-md:text-center rounded-2xl border border-white/10 bg-gray-950/70 p-6 transition duration-300 ease-out hover:border-blue-500/70 hover:shadow-[0_12px_40px_-8px_rgba(59,130,246,0.45)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400 motion-safe:hover:-translate-y-1 lg:p-8"
             >
-              <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
+              <span className="mb-5 max-md:mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
                 <svg
                   className="h-6 w-6"
                   viewBox="0 0 24 24"
@@ -54,7 +54,7 @@ const ServicesOverview = () => (
               </span>
               <h3 className="mb-2 text-xl font-semibold text-white">{service.title}</h3>
               <p className="mb-5 text-base leading-relaxed text-gray-400">{service.short}</p>
-              <ul className="mb-6 flex flex-wrap gap-2" aria-label="Includes">
+              <ul className="mb-6 flex flex-wrap gap-2 max-md:justify-center" aria-label="Includes">
                 {service.tags.map((tag) => (
                   <li
                     key={tag}

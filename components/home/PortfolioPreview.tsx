@@ -7,9 +7,9 @@ const headingFont =
 
 export default function PortfolioPreview() {
   return (
-    <section aria-labelledby="portfolio-title" className="relative py-16 md:py-24">
+    <section aria-labelledby="portfolio-title" className="section-divider relative py-16 max-md:text-center md:py-24">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
-        <div className="mb-12 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
+        <div className="mb-12 flex flex-col items-center justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
               <span className="h-1.5 w-1.5 rounded-full bg-blue-400" aria-hidden="true" />
@@ -64,7 +64,7 @@ export default function PortfolioPreview() {
                       ),
                     )}
                   </p>
-                  <span className="mt-auto inline-flex items-center gap-1 text-sm font-semibold text-blue-400 transition-colors group-hover:text-blue-300">
+                  <span className="mt-auto inline-flex items-center max-md:justify-center gap-1 text-sm font-semibold text-blue-400 transition-colors group-hover:text-blue-300">
                     {project.href ? "Read case study" : "View project"}
                     <span aria-hidden="true" className="transition-transform duration-300 motion-safe:group-hover:translate-x-0.5">
                       →

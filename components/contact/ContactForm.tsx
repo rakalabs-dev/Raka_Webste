@@ -126,10 +126,10 @@ const ContactForm = () => {
 
   return (
     <div className="rounded-3xl border border-white/10 bg-gray-950/80 p-6 shadow-[0_30px_80px_-30px_rgba(59,130,246,0.4)] sm:p-8 lg:p-10">
-      <h2 className="mb-2 text-2xl font-bold tracking-tight text-white [font-family:var(--font-heading,ui-sans-serif,system-ui,sans-serif)] sm:text-3xl">
+      <h2 className="mb-2 max-md:text-center text-2xl font-bold tracking-tight text-white [font-family:var(--font-heading,ui-sans-serif,system-ui,sans-serif)] sm:text-3xl">
         Send us a message
       </h2>
-      <p className="mb-8 text-sm leading-relaxed text-gray-400 sm:text-base">
+      <p className="mb-8 max-md:text-center text-sm leading-relaxed text-gray-400 sm:text-base">
         Tell us where time is being lost in your business. The more detail you share, the more useful our reply will be.
       </p>
 

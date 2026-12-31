@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FaWhatsapp } from "react-icons/fa";
+import WhatsAppLink from "@/components/ui/WhatsAppLink";
 import { legalLinks, navLinks, site, socialLinks } from "@/lib/site";
 import { services } from "@/lib/services";
 
@@ -13,10 +14,22 @@ const socialIcons: Record<string, string> = {
 const linkStyle =
   "rounded text-sm text-gray-400 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-400";
 
-const Column = ({ title, children }: { title: string; children: React.ReactNode }) => (
+/** Phones: links sit side by side and wrap. Larger screens: a vertical list. */
+const wrapList =
+  "max-sm:flex max-sm:flex-wrap max-sm:items-center max-sm:justify-center max-sm:gap-x-6 max-sm:gap-y-2.5 sm:space-y-3";
+
+const Column = ({
+  title,
+  listClassName = wrapList,
+  children,
+}: {
+  title: string;
+  listClassName?: string;
+  children: React.ReactNode;
+}) => (
   <div className="text-center">
-    <p className="mb-5 text-xs font-semibold uppercase tracking-[0.14em] text-white">{title}</p>
-    <ul className="space-y-3">{children}</ul>
+    <p className="mb-3 text-xs sm:mb-5 font-semibold uppercase tracking-[0.14em] text-white">{title}</p>
+    <ul className={listClassName}>{children}</ul>
   </div>
 );
 
@@ -30,26 +43,26 @@ const Footer = () => {
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
         {/* Brand */}
-        <div className="flex flex-col items-center pt-16 text-center">
+        <div className="flex flex-col items-center pt-10 sm:pt-16 text-center">
           <Link
             href="/"
             aria-label={`${site.name} home`}
-            className="mb-5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
+            className="mb-3 rounded-lg sm:mb-5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-blue-400"
           >
             <Image
               src="/pictures/HomePage/voltlogo.png"
               alt={site.name}
               width={180}
               height={140}
-              className="h-24 w-auto object-contain"
+              className="h-16 w-auto sm:h-24 object-contain"
             />
           </Link>
-          <p className="mb-6 max-w-md text-sm leading-relaxed sm:text-base">
+          <p className="max-w-md text-sm leading-relaxed sm:text-base">
             A solo automation and AI studio working only with renewable energy businesses: EV charging, solar
             and battery storage.
           </p>
           {socialLinks.length > 0 && (
-            <ul className="flex justify-center gap-3">
+            <ul className="mt-6 flex justify-center gap-3">
               {socialLinks.map((s) => (
                 <li key={s.label}>
                   <a
@@ -72,7 +85,7 @@ const Footer = () => {
         {/* Link columns */}
         <nav
           aria-label="Footer"
-          className="mx-auto mt-14 grid max-w-4xl grid-cols-1 gap-10 border-t border-white/10 pt-12 sm:grid-cols-3"
+          className="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-y-7 border-t border-white/10 pt-8 sm:mt-14 sm:grid-cols-3 sm:gap-10 sm:pt-12"
         >
           <Column title="Services">
             {services.map((service) => (
@@ -84,7 +97,10 @@ const Footer = () => {
             ))}
           </Column>
 
-          <Column title="Company">
+          <Column
+            title="Company"
+            listClassName="max-sm:mx-auto max-sm:flex max-sm:max-w-xs max-sm:justify-between sm:space-y-3"
+          >
             {navLinks.map((l) => (
               <li key={l.href}>
                 <Link href={l.href} className={linkStyle}>
@@ -100,16 +116,11 @@ const Footer = () => {
                 {site.email}
               </a>
             </li>
-            <li>
-              <a
-                href={site.whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`${linkStyle} inline-flex items-center gap-2`}
-              >
+            <li className="max-sm:order-first max-sm:w-full">
+              <WhatsAppLink className={`${linkStyle} inline-flex items-center gap-2`}>
                 <FaWhatsapp className="h-4 w-4 text-blue-400" aria-hidden="true" />
                 Chat on WhatsApp
-              </a>
+              </WhatsAppLink>
             </li>
             <li>
               <a
@@ -125,7 +136,7 @@ const Footer = () => {
         </nav>
 
         {/* Bottom */}
-        <div className="mt-14 flex flex-col items-center justify-center gap-3 border-t border-white/10 py-8 text-center text-sm">
+        <div className="mt-8 flex flex-col items-center justify-center gap-3 border-t border-white/10 py-5 sm:mt-14 sm:py-8 text-center text-sm">
           {legalLinks.length > 0 && (
             <div className="flex gap-6">
               {legalLinks.map((l) => (

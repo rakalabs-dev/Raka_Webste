@@ -35,7 +35,7 @@ const principles = [
 ];
 
 const HowItWorks = ({ showPrinciples = false }: { showPrinciples?: boolean }) => (
-  <section id="how-it-works" aria-labelledby="how-it-works-title" className="relative py-16 md:py-24">
+  <section id="how-it-works" aria-labelledby="how-it-works-title" className="section-divider relative py-16 max-md:text-center md:py-24">
     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 2xl:max-w-[1440px]">
       <div className="rounded-3xl border border-white/10 bg-gray-900/60 px-5 py-12 sm:px-8 md:py-16 lg:px-10">
         <SectionHeading

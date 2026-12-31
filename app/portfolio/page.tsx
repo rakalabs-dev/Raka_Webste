@@ -34,7 +34,7 @@ export default function PortfolioPage() {
             <Link
               key={project.slug}
               href={project.href ?? `/portfolio/${project.slug}`}
-              className="group overflow-hidden rounded-2xl border border-blue-700 bg-gray-950 transition-all duration-300 hover:shadow-2xl"
+              className="group overflow-hidden max-md:text-center rounded-2xl border border-blue-700 bg-gray-950 transition-all duration-300 hover:shadow-2xl"
             >
               <div className="relative aspect-video w-full overflow-hidden">
                 <Image

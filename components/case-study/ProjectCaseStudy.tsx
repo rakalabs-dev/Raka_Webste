@@ -73,12 +73,12 @@ function SectionHeading({ eyebrow, title }: { eyebrow: string; title: string }) 
 }
 
 function Lead({ children }: { children: React.ReactNode }) {
-  return <p className="mb-8 max-w-3xl leading-relaxed text-neutral-300">{children}</p>;
+  return <p className="mb-8 max-w-3xl max-md:mx-auto leading-relaxed text-neutral-300">{children}</p>;
 }
 
 export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
   return (
-    <article className="bg-black py-16 md:py-24">
+    <article className="max-md:text-center bg-black py-16 md:py-24">
       <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
         {/* Hero */}
         <header className="mx-auto mb-10 max-w-3xl text-center">
@@ -105,7 +105,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
         </figure>
 
         {/* Overview */}
-        <dl className={`mb-20 grid grid-cols-1 gap-4 sm:grid-cols-2 ${lgCols[cs.overview.length] ?? "lg:grid-cols-4"}`}>
+        <dl className={`mb-20 grid grid-cols-1 max-md:mb-14 gap-4 sm:grid-cols-2 ${lgCols[cs.overview.length] ?? "lg:grid-cols-4"}`}>
           {cs.overview.map((item) => (
             <div key={item.label} className={`${card} p-5`}>
               <dt className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">{item.label}</dt>
@@ -115,7 +115,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
         </dl>
 
         {/* Problem */}
-        <section className="mb-20">
+        <section className="section-divider relative mb-20 max-md:mb-14 max-md:pt-14">
           <SectionHeading eyebrow="The problem" title={cs.problem.title} />
           <Lead>{cs.problem.intro}</Lead>
           <div className="grid gap-4 md:grid-cols-3">
@@ -129,7 +129,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
         </section>
 
         {/* Journey */}
-        <section className="mb-20">
+        <section className="section-divider relative mb-20 max-md:mb-14 max-md:pt-14">
           <SectionHeading eyebrow="The solution" title="One connected customer journey" />
           <Lead>{cs.journey.intro}</Lead>
           <ol className={`grid gap-4 sm:grid-cols-2 md:grid-cols-3 ${lgCols[cs.journey.steps.length] ?? "lg:grid-cols-5"}`}>
@@ -141,7 +141,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
                 }`}
               >
                 <span
-                  className={`mb-3 flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white ${
+                  className={`mb-3 max-md:mx-auto flex h-9 w-9 items-center justify-center rounded-full text-sm font-bold text-white ${
                     j.highlight ? "bg-emerald-600" : "bg-blue-600"
                   }`}
                 >
@@ -155,7 +155,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
         </section>
 
         {/* Survey logic */}
-        <section className="mb-20">
+        <section className="section-divider relative mb-20 max-md:mb-14 max-md:pt-14">
           <SectionHeading eyebrow="Survey and recommendation" title="Only the questions that matter" />
           <Lead>
             The survey asks only what is needed to pick the right charger and brief the installer, so the customer
@@ -202,7 +202,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
 
         {/* Optional parties */}
         {cs.parties && (
-          <section className="mb-20">
+          <section className="section-divider relative mb-20 max-md:mb-14 max-md:pt-14">
             <SectionHeading eyebrow={cs.parties.eyebrow} title={cs.parties.title} />
             <Lead>{cs.parties.intro}</Lead>
             <div className="grid gap-4 md:grid-cols-3">
@@ -228,7 +228,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
 
         {/* Optional gate */}
         {cs.gate && (
-          <section className="mb-20">
+          <section className="section-divider relative mb-20 max-md:mb-14 max-md:pt-14">
             <SectionHeading eyebrow={cs.gate.eyebrow} title={cs.gate.title} />
             <Lead>{cs.gate.intro}</Lead>
             <ol className={`grid gap-4 sm:grid-cols-2 ${lgCols[cs.gate.steps.length] ?? "lg:grid-cols-4"}`}>
@@ -247,7 +247,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
         )}
 
         {/* Under the hood */}
-        <section className="mb-20">
+        <section className="section-divider relative mb-20 max-md:mb-14 max-md:pt-14">
           <SectionHeading eyebrow="Under the hood" title={cs.pipeline.title} />
           <Lead>{cs.pipeline.intro}</Lead>
           <ol className="space-y-3">
@@ -261,7 +261,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
                   <p className="font-medium text-white">
                     {p.step}
                     {p.trigger && (
-                      <span className="ml-2 rounded-md bg-blue-600 px-2 py-0.5 align-middle text-[11px] font-semibold uppercase tracking-wide text-white">
+                      <span className="ml-2 inline-block whitespace-nowrap rounded-md bg-blue-600 px-2 py-0.5 align-middle text-[11px] font-semibold uppercase tracking-wide text-white">
                         {p.trigger}
                       </span>
                     )}
@@ -269,7 +269,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
                   <p className="text-sm text-neutral-400">{p.notes}</p>
                 </div>
                 <span
-                  className={`self-start rounded-full border px-3 py-1 text-xs font-medium sm:self-center ${actorStyle[p.by]}`}
+                  className={`self-start max-md:self-center rounded-full border px-3 py-1 text-xs font-medium sm:self-center ${actorStyle[p.by]}`}
                 >
                   {p.byLabel}
                 </span>
@@ -280,7 +280,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
         </section>
 
         {/* Exceptions + tools */}
-        <div className="mb-20 grid gap-10 lg:grid-cols-2">
+        <div className="section-divider relative mb-20 grid gap-10 max-md:mb-14 max-md:pt-14 lg:grid-cols-2">
           <section>
             <SectionHeading eyebrow="Resilience" title="When something goes wrong" />
             <ul className="space-y-3">
@@ -306,7 +306,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
         </div>
 
         {/* Goals */}
-        <section className="mb-20">
+        <section className="section-divider relative mb-20 max-md:mb-14 max-md:pt-14">
           <SectionHeading eyebrow="Business value" title="What it changes for the business" />
           <p className="mb-8 max-w-3xl text-sm leading-relaxed text-neutral-400">
             This is a demo build, so these are design goals rather than measured results.
@@ -323,7 +323,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
         </section>
 
         {/* Setup */}
-        <section className="mb-20">
+        <section className="section-divider relative mb-20 max-md:mb-14 max-md:pt-14">
           <SectionHeading eyebrow="Getting started" title="What a business needs to set this up" />
           <dl className="grid gap-4 md:grid-cols-2">
             {cs.setup.map(([title, text]) => (
@@ -353,7 +353,7 @@ export default function ProjectCaseStudy({ cs }: { cs: CaseStudy }) {
         </section>
 
         {/* Role + transparency */}
-        <section className="mb-16 grid gap-6 lg:grid-cols-5">
+        <section className="section-divider relative mb-16 grid gap-6 max-md:pt-14 lg:grid-cols-5">
           <div className="rounded-3xl border border-blue-500/30 bg-gradient-to-br from-blue-600/15 to-transparent p-7 lg:col-span-3">
             <p className="mb-2 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">Our role</p>
             <p className="leading-relaxed text-neutral-200">{cs.role}</p>

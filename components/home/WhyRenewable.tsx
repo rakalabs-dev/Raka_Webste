@@ -16,7 +16,7 @@ const sectors = [
 ];
 
 const WhyRenewable = () => (
-  <section aria-labelledby="why-renewable-title" className="relative py-16 md:py-24">
+  <section aria-labelledby="why-renewable-title" className="section-divider relative py-16 max-md:text-center md:py-24">
     <div className="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-2 lg:gap-16 lg:px-8 2xl:max-w-[1440px]">
       <div>
         <Eyebrow>Why renewable energy only</Eyebrow>
@@ -26,7 +26,7 @@ const WhyRenewable = () => (
         >
           One industry, so we <span className="text-blue-500">know our clients exactly</span>
         </h2>
-        <p className="max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg">
+        <p className="max-w-xl max-md:mx-auto text-base leading-relaxed text-gray-400 sm:text-lg">
           RakaVolt is a solo studio, and we chose to work with renewable energy businesses and nobody
           else. You don&apos;t have to explain what a site survey is or why a quote takes so long. We
           already know the work, so we can go straight to improving it.

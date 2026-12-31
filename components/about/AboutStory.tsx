@@ -31,7 +31,7 @@ const halves = [
 
 const AboutStory = () => {
   return (
-    <section id="our-story" aria-labelledby="our-story-title" className="relative py-16 md:py-24">
+    <section id="our-story" aria-labelledby="our-story-title" className="section-divider relative py-16 max-md:text-center md:py-24">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-white/10 bg-gray-900/60 px-5 py-12 sm:px-8 md:py-16 lg:px-10">
           <div className="mx-auto mb-12 max-w-2xl text-center">
@@ -60,7 +60,7 @@ const AboutStory = () => {
                 transition={{ delay: i * 0.15, duration: 0.5 }}
                 className={`rounded-2xl border border-white/10 bg-gray-950/70 p-6 sm:p-8 ${i === 1 ? "md:col-start-3" : ""}`}
               >
-                <div className="mb-5 flex items-center gap-4">
+                <div className="mb-5 flex items-center gap-4 max-md:flex-col max-md:gap-3">
                   <span className="flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
                     {h.icon}
                   </span>

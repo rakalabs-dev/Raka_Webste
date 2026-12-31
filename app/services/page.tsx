@@ -26,7 +26,7 @@ export default function ServicesPage() {
       <ServicesHero />
 
       {services.map((service, index) => (
-        <div key={service.id} className={index > 0 ? "border-t border-white/5" : ""}>
+        <div key={service.id} className={index > 0 ? "md:border-t md:border-white/5" : ""}>
           <ServiceBlock
             id={service.id}
             title={service.title}

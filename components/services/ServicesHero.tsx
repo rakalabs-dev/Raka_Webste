@@ -28,6 +28,7 @@ const ServicesHero = () => {
       <div className="relative mx-auto grid max-w-7xl 2xl:max-w-[1440px] items-center gap-12 px-4 sm:px-6 lg:grid-cols-[1.1fr_1fr] lg:gap-16 lg:px-8">
         {/* TEXT */}
         <motion.div
+          className="max-md:text-center"
           initial={{ y: 24 }}
           animate={{ y: 0 }}
           transition={{ duration: 0.6, ease: [0.25, 0.1, 0.25, 1] }}
@@ -41,7 +42,7 @@ const ServicesHero = () => {
           >
             Turn repetitive tasks into <span className="text-blue-500">meaningful automation</span>
           </h1>
-          <p className="mb-8 max-w-xl text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
+          <p className="mb-8 max-w-xl max-md:mx-auto text-base leading-relaxed text-gray-400 sm:text-lg 2xl:text-xl">
             Every service has one goal: end-to-end workflows that significantly reduce manual workload.
             Built only for EV charging, solar and battery storage businesses, and always starting with
             an analysis of your business potential.
@@ -50,7 +51,7 @@ const ServicesHero = () => {
           <BookButton className="mb-10 inline-flex" />
 
           <nav aria-label="Jump to a service">
-            <ul className="flex flex-wrap gap-2">
+            <ul className="flex flex-wrap gap-2 max-md:justify-center">
               {services.map((service) => (
                 <li key={service.id}>
                   <Link

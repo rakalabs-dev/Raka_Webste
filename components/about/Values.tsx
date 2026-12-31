@@ -60,7 +60,7 @@ const values = [
 
 const Values = () => {
   return (
-    <section aria-labelledby="values-title" className="relative py-16 md:py-24">
+    <section aria-labelledby="values-title" className="section-divider relative py-16 max-md:text-center md:py-24">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="mx-auto mb-12 max-w-2xl text-center">
           <p className="mb-4 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue-300">
@@ -85,7 +85,7 @@ const Values = () => {
               transition={{ delay: i * 0.1, duration: 0.5 }}
               className="rounded-2xl border border-white/10 bg-gray-950/70 p-6 transition duration-300 hover:border-blue-500/50"
             >
-              <span className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
+              <span className="mb-5 max-md:mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-400">
                 {v.icon}
               </span>
               <h3 className={`${headingFont} mb-2 text-lg font-semibold text-white`}>{v.title}</h3>

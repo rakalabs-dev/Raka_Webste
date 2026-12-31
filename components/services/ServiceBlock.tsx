@@ -20,12 +20,12 @@ const headingFont =
 
 const ServiceBlock = ({ id, title, summary, capabilities, stack, visual, reverse }: Props) => {
   return (
-    <section id={id} aria-labelledby={`${id}-title`} className="relative py-16 md:py-24">
+    <section id={id} aria-labelledby={`${id}-title`} className="section-divider relative py-16 md:py-24">
       <div className="mx-auto max-w-7xl 2xl:max-w-[1440px] px-4 sm:px-6 lg:px-8">
         <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
           {/* TEXT */}
           <motion.div
-            className={`min-w-0 ${reverse ? "lg:order-2" : ""}`}
+            className={`min-w-0 max-md:text-center ${reverse ? "lg:order-2" : ""}`}
             initial={{ y: 24 }}
             whileInView={{ y: 0 }}
             viewport={{ once: true, amount: 0.25 }}
@@ -41,7 +41,7 @@ const ServiceBlock = ({ id, title, summary, capabilities, stack, visual, reverse
 
             <ul className="mb-8 grid gap-4 sm:grid-cols-2">
               {capabilities.map((c) => (
-                <li key={c.title} className="flex gap-3">
+                <li key={c.title} className="flex gap-3 max-md:flex-col max-md:items-center max-md:gap-2">
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-md border border-blue-500/30 bg-blue-500/10 text-blue-400">
                     <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.5} aria-hidden="true">
                       <path d="M5 13l4 4L19 7" strokeLinecap="round" strokeLinejoin="round" />
@@ -55,7 +55,7 @@ const ServiceBlock = ({ id, title, summary, capabilities, stack, visual, reverse
               ))}
             </ul>
 
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2 max-md:justify-center">
               <span className="mr-1 text-xs font-semibold uppercase tracking-wider text-gray-500">Built with</span>
               {stack.map((s) => (
                 <span

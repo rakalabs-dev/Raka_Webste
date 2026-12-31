@@ -15,7 +15,7 @@ export default function ContactPage() {
     <div className="relative bg-black text-gray-300 [font-family:var(--font-body,ui-sans-serif,system-ui,sans-serif)]">
       <ContactHero />
 
-      <section aria-label="Contact form and details" className="relative py-8 md:py-12">
+      <section aria-label="Contact form and details" className="section-divider relative py-8 max-md:pt-12 md:py-12">
         <div className="mx-auto grid max-w-7xl items-start gap-5 px-4 sm:px-6 lg:grid-cols-[1.4fr_1fr] lg:gap-6 lg:px-8 2xl:max-w-[1440px]">
           <ContactForm />
           <ContactInfo />

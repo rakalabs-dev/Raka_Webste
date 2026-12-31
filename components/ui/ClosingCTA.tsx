@@ -2,7 +2,7 @@ import BookButton from "./BookButton";
 
 /** Closing section: one per page, always last. */
 const ClosingCTA = () => (
-  <section aria-labelledby="closing-cta-title" className="relative py-16 md:py-24">
+  <section aria-labelledby="closing-cta-title" className="section-divider relative py-16 md:py-24">
     <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8 2xl:max-w-6xl">
       <div className="relative overflow-hidden rounded-3xl border border-blue-500/30 bg-gray-950/80 px-6 py-14 text-center shadow-[0_30px_80px_-30px_rgba(59,130,246,0.5)] sm:px-12 md:py-16">
         <div

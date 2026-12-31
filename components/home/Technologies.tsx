@@ -11,7 +11,7 @@ const tools = [
 ];
 
 const Technologies = () => (
-  <section aria-labelledby="technologies-title" className="relative py-12 md:py-16">
+  <section aria-labelledby="technologies-title" className="section-divider relative py-12 md:py-16">
     <div className="mx-auto max-w-7xl px-4 text-center sm:px-6 lg:px-8 2xl:max-w-[1440px]">
       <h2 id="technologies-title" className="mb-8 text-xl font-semibold text-white sm:text-2xl">
         The tools we build with

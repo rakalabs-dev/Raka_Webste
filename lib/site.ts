@@ -4,7 +4,8 @@ export const site = {
   name: "RakaVolt",
   url: "https://www.rakavolt.com",
   email: "info@rakavolt.com",
-  whatsappUrl: "https://wa.me/923104737764",
+  /** International format, digits only. */
+  whatsappNumber: "923104737764",
   /** Every "Book a free workflow review" button links here. */
   calendlyUrl: "https://calendly.com/rakalabs12/30min",
   bookingLabel: "Book a free workflow review",
